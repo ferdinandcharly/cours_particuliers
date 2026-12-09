@@ -84,7 +84,8 @@
   /* Créneaux en mini-colonnes */
   table.dispos { width:100%; border-collapse:separate; border-spacing:4px; table-layout:fixed; }
   .dispos th { font-size:13px; font-weight:600; color:var(--gris); padding:2px 0; }
-  .dispos th[scope=row] { text-align:left; width:104px; white-space:nowrap; color:var(--encre); font-size:14px; line-height:1.25; }
+  .dispos .coin { width:72px; }
+  .dispos th[scope=row] { text-align:left; white-space:nowrap; color:var(--encre); font-size:14px; line-height:1.25; }
   .dispos th[scope=row] small { display:block; font-size:12px; font-weight:500; color:var(--gris); }
   .dispos td { height:42px; border-radius:8px; text-align:center; font-size:13px; font-weight:700; }
   .dispos td.oui { background:var(--vert-clair); color:var(--vert); }
@@ -336,6 +337,7 @@
   // Heures de chaque moment, et semaine affichée du lundi au samedi (pas de dimanche)
   const HORAIRES = { "Matin": "9h–11h30", "Après-midi": "13h–17h", "Soir": "17h–21h" };
   const NB_JOURS = 6;
+  const COURT = { "Après-midi": "Aprèm" }; // libellé court pour que le tableau tienne sur téléphone
   function creneauxDispo() {
     const l = [];
     JOURS_LONGS.slice(0, NB_JOURS).forEach((j, i) => Object.entries(CONFIG.dispos).forEach(([m, jours]) => { if (jours[i]) l.push(`${j} ${m.toLowerCase()} (${HORAIRES[m] || ""})`); }));
@@ -343,9 +345,10 @@
   }
   function afficherSemaine() {
     // Tableau : une ligne par moment, une colonne par jour
-    let h = "<thead><tr><td></td>" + JOURS.slice(0, NB_JOURS).map((j, i) => `<th scope="col" title="${JOURS_LONGS[i]}">${j}</th>`).join("") + "</tr></thead><tbody>";
+    // la case d'angle fixe la largeur de la colonne des moments (tableau en largeurs fixes)
+    let h = "<thead><tr><td class=\"coin\"></td>" + JOURS.slice(0, NB_JOURS).map((j, i) => `<th scope="col" title="${JOURS_LONGS[i]}">${j}</th>`).join("") + "</tr></thead><tbody>";
     for (const [moment, jours] of Object.entries(CONFIG.dispos)) {
-      h += `<tr><th scope="row">${moment}<small>${HORAIRES[moment] || ""}</small></th>` + jours.slice(0, NB_JOURS).map((v, i) =>
+      h += `<tr><th scope="row">${COURT[moment] || moment}<small>${HORAIRES[moment] || ""}</small></th>` + jours.slice(0, NB_JOURS).map((v, i) =>
         `<td class="${v ? "oui" : "non"}" aria-label="${JOURS_LONGS[i]} ${moment} : ${v ? "disponible" : "pas disponible"}">${v ? "✓" : ""}</td>`).join("") + "</tr>";
     }
     $("semaine").innerHTML = h + "</tbody>";
