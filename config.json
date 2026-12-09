@@ -1,35 +1,6 @@
 {
-  "numero": "33623748082",
-  "tarif": "[XX]",
-  "nouveauxEleves": true,
-  "annonce": "",
-  "dispos": {
-    "Matin": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "Après-midi": [
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-    ],
-    "Soir": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0
-    ]
-  }
+  "v": 1,
+  "sel": "lMAKlkbdgc9BPu08b1SeDw==",
+  "iv": "mVNcWdQC9F8FyULr",
+  "donnees": "dJVgqCX1mMllq6YQKG1CR6JCrIQIqj6/Zx//HkoDj9eo8MgHj3k6LbFAI8Xjw7N6EYFqSXpKcYg6vpSz93FGcg9w9c9b16W64DraJZc6DWn3RzFFmGWSyystenjC6cQuQD5TSpHXam3/MpBG3c0P8qU2jCMdM9dFWNYFj+JZNsdYogLJtjy124l72ravb9vj8g9YbD6YsX3g6G3s51F7ov2hof+9XLSyv+q1l2r7"
 }

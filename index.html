@@ -3,12 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ferdinand – Cours particuliers collège</title>
-<meta name="description" content="Cours particuliers collège (6e à 3e) en maths, physique-chimie et anglais, à domicile au nord de Lyon ou en visio.">
-<meta property="og:title" content="Cours particuliers collège – Ferdinand">
-<meta property="og:description" content="Maths, physique-chimie, anglais. De la 6e à la 3e, à domicile au nord de Lyon ou en visio.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ferdinandcharly.github.io/cours_particuliers/">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Cours particuliers</title>
 <meta name="theme-color" content="#1F3BB3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3BB3'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='18' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,6 +79,11 @@
   .zone-carte g { fill:var(--encre); stroke:var(--fond); }
   .zone-carte text[font-style] { fill:var(--bleu); }
   .zone-carte path { stroke:color-mix(in srgb, var(--bleu) 45%, transparent); }
+  .verrou { min-height:80vh; display:grid; place-content:center; text-align:center; gap:14px; }
+  .verrou .avatar { margin:0 auto; }
+  .verrou p { color:var(--gris); margin:0; max-width:340px; }
+  .verrou[hidden], #contenu[hidden] { display:none; }
+  body.verrouille .barre { display:none !important; }
   footer { text-align:center; color:var(--gris); font-size:14px; margin-top:28px; }
 
   .barre { position:fixed; left:0; right:0; bottom:0; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--fond) 94%, transparent); backdrop-filter:blur(8px); border-top:1px solid var(--trait); display:none; }
@@ -89,8 +91,15 @@
   @media (max-width:700px) { .barre { display:block; } main { padding-bottom:100px; } }
 </style>
 </head>
-<body>
+<body class="verrouille">
 <main>
+  <section class="verrou" id="verrou">
+    <div class="avatar" aria-hidden="true">F</div>
+    <h1 style="font-size:26px;margin:0">Page réservée</h1>
+    <p id="verrou-msg">Scannez le QR code qui vous a été donné pour accéder à cette page.</p>
+  </section>
+
+  <div id="contenu" hidden>
   <header>
     <div class="profil">
       <div><div class="avatar" aria-hidden="true">F</div><div><b>Ferdinand</b><span>Cours particuliers · collège</span></div></div>
@@ -132,7 +141,7 @@
     <div class="boutons">
       <a class="btn btn-wa" id="btn-wa" href="#">WhatsApp</a>
       <a class="btn btn-sms" id="btn-sms" href="#">SMS</a>
-      <a class="btn btn-tel" href="tel:+33623748082">Appeler · 06 23 74 80 82</a>
+      <a class="btn btn-tel" id="btn-tel" href="#">Appeler</a>
     </div>
   </section>
 
@@ -162,22 +171,28 @@
     <div class="zone-carte"><svg viewBox="0 0 400 420" width="100%" role="img" aria-label="Carte de la zone de déplacement au nord de Lyon"><rect x="1" y="1" width="398" height="418" rx="14" fill="#F6F8FC" stroke="#1F3BB3" stroke-width="2" stroke-dasharray="8 6"></rect><path d="M85 0C88 60 85 120 95 160S135 200 125 240S95 300 70 340S30 360 0 365" fill="none" stroke="#A9C4EE" stroke-width="9" stroke-linecap="round"></path><path d="M400 280C340 285 300 300 240 320S170 350 145 380S140 410 140 420" fill="none" stroke="#A9C4EE" stroke-width="9" stroke-linecap="round"></path><g font-family="Inter, sans-serif" font-size="14" fill="#14182B" stroke="#F6F8FC" stroke-width="4" paint-order="stroke"><text x="104" y="118" font-style="italic" fill="#3F6FC2" transform="rotate(80 104 118)">Saône</text><text x="282" y="290" font-style="italic" fill="#3F6FC2" transform="rotate(-12 282 290)">Rhône</text><circle cx="100" cy="22" r="4"></circle><text x="108" y="26">Neuville-sur-Saône</text><circle cx="60" cy="55" r="4"></circle><text x="38" y="72">Albigny</text><circle cx="178" cy="105" r="4"></circle><text x="186" y="109">Cailloux-sur-Fontaines</text><circle cx="188" cy="210" r="4"></circle><text x="196" y="214">Sathonay-Camp</text><circle cx="330" cy="190" r="4"></circle><text x="330" y="178" text-anchor="middle">Rillieux-la-Pape</text><circle cx="30" cy="245" r="4"></circle><text x="38" y="249">Saint-Cyr-au-Mont-d'Or</text><circle cx="58" cy="385" r="4"></circle><text x="66" y="389">Lyon 4e</text><circle cx="315" cy="370" r="4"></circle><text x="315" y="392" text-anchor="middle">Vaulx-en-Velin</text><circle cx="215" cy="405" r="4"></circle><text x="223" y="409">Villeurbanne</text><text x="136" y="302" font-weight="700" font-size="16">Caluire-et-Cuire</text></g><circle cx="122" cy="306" r="8" fill="#1F3BB3" stroke="#fff" stroke-width="3"></circle></svg></div>
   </section>
 
-  <footer>Ferdinand · 06 23 74 80 82</footer>
+  <footer id="pied">Ferdinand</footer>
+  </div>
 </main>
 <div class="barre"><a class="btn btn-wa" id="btn-barre" href="#">Me contacter sur WhatsApp</a></div>
 
+<script src="chiffre.js"></script>
 <script>
-  // Réglages : modifiables depuis admin.html (ils sont dans config.json)
+  // Réglages : modifiables depuis admin.html, stockés chiffrés dans config.json
+  // Le code d'accès arrive par le QR code (…/#k=CODE) puis reste mémorisé sur l'appareil.
   const DEFAUT = {
-    numero: "33623748082",
-    tarif: "[XX]",
+    numero: "",
+    tarif: "",
     nouveauxEleves: true,
     annonce: "",
-    dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,1,0,0,0,0], "Soir": [1,1,1,1,1,0,0] }
+    dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] }
   };
   const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
   const JOURS_LONGS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
   let CONFIG = DEFAUT;
+
+  const lire = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const ecrire = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
 
   // Thème
   document.getElementById("theme").addEventListener("click", () => {
@@ -216,23 +231,52 @@
     document.getElementById("btn-sms").href = `sms:+${n}?&body=${e}`;
   }
 
+  // 33612345678 → 06 12 34 56 78
+  const numeroLisible = n => n.startsWith("33") ? ("0" + n.slice(2)).replace(/(\d{2})(?=\d)/g, "$1 ") : "+" + n;
+
   function appliquer(c) {
     CONFIG = Object.assign({}, DEFAUT, c);
-    document.getElementById("tarif").textContent = CONFIG.tarif;
+    document.getElementById("tarif").textContent = CONFIG.tarif || "–";
     const a = document.getElementById("annonce");
     const texte = CONFIG.nouveauxEleves ? CONFIG.annonce
       : "Complet pour le moment. Vous pouvez quand même m'écrire pour être prévenu dès qu'une place se libère." + (CONFIG.annonce ? " " + CONFIG.annonce : "");
     a.textContent = texte; a.hidden = !texte;
+    const lisible = numeroLisible(CONFIG.numero);
+    document.getElementById("btn-tel").href = "tel:+" + CONFIG.numero;
+    document.getElementById("btn-tel").textContent = "Appeler · " + lisible;
+    document.getElementById("pied").textContent = "Ferdinand · " + lisible;
     afficherDispos(CONFIG.dispos);
     maj();
   }
 
+  function verrouiller(msg) {
+    if (msg) document.getElementById("verrou-msg").textContent = msg;
+    document.getElementById("verrou").hidden = false;
+    document.getElementById("contenu").hidden = true;
+    document.body.classList.add("verrouille");
+  }
+
+  async function ouvrir() {
+    // Code venant du QR : on le garde puis on l'enlève de l'adresse (le lien copié ne marchera pas chez d'autres)
+    const k = new URLSearchParams(location.hash.slice(1)).get("k");
+    if (k) { ecrire("code_acces", k); history.replaceState(null, "", location.pathname + location.search); }
+    const code = lire("code_acces");
+    if (!code) return verrouiller();
+    try {
+      const r = await fetch("config.json?v=" + Date.now(), { cache: "no-store" });
+      const paquet = await r.json();
+      appliquer(await Chiffre.dechiffrer(paquet, code));
+    } catch (e) {
+      ecrire("code_acces", "");
+      return verrouiller("Ce QR code n'est plus valide. Demandez-en un nouveau à Ferdinand.");
+    }
+    document.getElementById("verrou").hidden = true;
+    document.getElementById("contenu").hidden = false;
+    document.body.classList.remove("verrouille");
+  }
+
   document.querySelectorAll("#contact input").forEach(i => i.addEventListener("change", maj));
-  appliquer(DEFAUT);
-  fetch("config.json?v=" + Date.now(), { cache: "no-store" })
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(appliquer)
-    .catch(() => {});
+  ouvrir();
 </script>
 </body>
 </html>
