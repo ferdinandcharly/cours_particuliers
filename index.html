@@ -171,6 +171,7 @@
     <div class="zone-carte"><svg viewBox="0 0 400 420" width="100%" role="img" aria-label="Carte de la zone de déplacement au nord de Lyon"><rect x="1" y="1" width="398" height="418" rx="14" fill="#F6F8FC" stroke="#1F3BB3" stroke-width="2" stroke-dasharray="8 6"></rect><path d="M85 0C88 60 85 120 95 160S135 200 125 240S95 300 70 340S30 360 0 365" fill="none" stroke="#A9C4EE" stroke-width="9" stroke-linecap="round"></path><path d="M400 280C340 285 300 300 240 320S170 350 145 380S140 410 140 420" fill="none" stroke="#A9C4EE" stroke-width="9" stroke-linecap="round"></path><g font-family="Inter, sans-serif" font-size="14" fill="#14182B" stroke="#F6F8FC" stroke-width="4" paint-order="stroke"><text x="104" y="118" font-style="italic" fill="#3F6FC2" transform="rotate(80 104 118)">Saône</text><text x="282" y="290" font-style="italic" fill="#3F6FC2" transform="rotate(-12 282 290)">Rhône</text><circle cx="100" cy="22" r="4"></circle><text x="108" y="26">Neuville-sur-Saône</text><circle cx="60" cy="55" r="4"></circle><text x="38" y="72">Albigny</text><circle cx="178" cy="105" r="4"></circle><text x="186" y="109">Cailloux-sur-Fontaines</text><circle cx="188" cy="210" r="4"></circle><text x="196" y="214">Sathonay-Camp</text><circle cx="330" cy="190" r="4"></circle><text x="330" y="178" text-anchor="middle">Rillieux-la-Pape</text><circle cx="30" cy="245" r="4"></circle><text x="38" y="249">Saint-Cyr-au-Mont-d'Or</text><circle cx="58" cy="385" r="4"></circle><text x="66" y="389">Lyon 4e</text><circle cx="315" cy="370" r="4"></circle><text x="315" y="392" text-anchor="middle">Vaulx-en-Velin</text><circle cx="215" cy="405" r="4"></circle><text x="223" y="409">Villeurbanne</text><text x="136" y="302" font-weight="700" font-size="16">Caluire-et-Cuire</text></g><circle cx="122" cy="306" r="8" fill="#1F3BB3" stroke="#fff" stroke-width="3"></circle></svg></div>
   </section>
 
+  <button class="btn btn-tel" id="partager" type="button" style="width:100%;font:inherit;font-weight:700;cursor:pointer;margin-top:6px">Partager la page</button>
   <footer id="pied">Ferdinand</footer>
   </div>
 </main>
@@ -257,10 +258,11 @@
   }
 
   async function ouvrir() {
-    // Code venant du QR : on le garde puis on l'enlève de l'adresse (le lien copié ne marchera pas chez d'autres)
+    // Code venant du QR : mémorisé sur l'appareil et gardé dans l'adresse, pour que le lien reste partageable
     const k = new URLSearchParams(location.hash.slice(1)).get("k");
-    if (k) { ecrire("code_acces", k); history.replaceState(null, "", location.pathname + location.search); }
+    if (k) ecrire("code_acces", k);
     const code = lire("code_acces");
+    if (code && !k) history.replaceState(null, "", location.pathname + location.search + "#k=" + code);
     if (!code) return verrouiller();
     try {
       const r = await fetch("config.json?v=" + Date.now(), { cache: "no-store" });
@@ -274,6 +276,16 @@
     document.getElementById("contenu").hidden = false;
     document.body.classList.remove("verrouille");
   }
+
+  // Partage du lien complet (avec le code) : menu de partage du téléphone, sinon copie
+  document.getElementById("partager").addEventListener("click", async () => {
+    const b = document.getElementById("partager");
+    const lien = location.origin + location.pathname + "#k=" + lire("code_acces");
+    try {
+      if (navigator.share) await navigator.share({ title: "Cours particuliers – Ferdinand", url: lien });
+      else { await navigator.clipboard.writeText(lien); b.textContent = "Lien copié ✓"; }
+    } catch (e) {}
+  });
 
   document.querySelectorAll("#contact input").forEach(i => i.addEventListener("change", maj));
   ouvrir();
