@@ -130,6 +130,14 @@
   .fenetre .question { font-size:21px; }
   body.modal { overflow:hidden; }
 
+  /* Photo de profil agrandie */
+  .avatar.cliquable { cursor:zoom-in; }
+  .avatar.cliquable:focus-visible { outline:3px solid #9DB3F0; outline-offset:2px; }
+  .photo-grande { border:none; padding:0; background:transparent; width:min(88vw, 420px); max-width:none; overflow:visible; }
+  .photo-grande::backdrop { background:rgba(10,14,30,.75); }
+  .photo-grande img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:22px; box-shadow:0 12px 40px rgba(0,0,0,.4); }
+  .photo-grande .fermer { position:absolute; top:-52px; right:0; background:rgba(255,255,255,.15); color:#fff; }
+
   /* Profil */
   .avatar img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
   .moi { display:flex; gap:14px; align-items:flex-start; }
@@ -298,6 +306,10 @@
     </div>
   </div>
 </dialog>
+<dialog class="photo-grande" id="fenetre-photo" aria-label="Photo de Ferdinand">
+  <button class="fermer" type="button" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img id="photo-grande" alt="Photo de Ferdinand">
+</dialog>
 <div class="barre" id="barre"><button class="btn" id="aller-contact" type="button" style="width:100%">Me contacter</button></div>
 
 <script src="chiffre.js"></script>
@@ -370,8 +382,14 @@
     const photoOk = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(CONFIG.photo || "");
     document.querySelectorAll(".avatar-photo").forEach(a => {
       a.textContent = "F";
-      if (photoOk) { const img = new Image(); img.src = CONFIG.photo; img.alt = ""; a.textContent = ""; a.append(img); }
+      // Avec une photo, l'avatar devient un bouton qui l'ouvre en grand
+      a.classList.toggle("cliquable", photoOk);
+      if (photoOk) {
+        const img = new Image(); img.src = CONFIG.photo; img.alt = ""; a.textContent = ""; a.append(img);
+        a.setAttribute("role", "button"); a.tabIndex = 0; a.setAttribute("aria-label", "Agrandir la photo"); a.removeAttribute("aria-hidden");
+      }
     });
+    if (photoOk) $("photo-grande").src = CONFIG.photo;
     const texte = CONFIG.nouveauxEleves ? CONFIG.annonce
       : "Complet pour le moment. Vous pouvez quand même m'écrire pour être prévenu dès qu'une place se libère." + (CONFIG.annonce ? " " + CONFIG.annonce : "");
     $("annonce").textContent = texte; $("annonce").hidden = !texte;
@@ -446,6 +464,19 @@
   $("prenom-enfant").addEventListener("input", () => { messageModifie = false; });
   $("suivant").addEventListener("click", () => { if (etapePrete()) changerEtape(etape + 1); });
   $("retour").addEventListener("click", () => changerEtape(etape - 1));
+
+  // Photo agrandie : clic (ou Entrée / Espace) sur l'avatar ; un clic n'importe où la referme.
+  // preventDefault : dans « Qui suis-je ? », le clic sur la photo ne doit pas replier/déplier la carte.
+  function ouvrirPhoto(e) {
+    const a = e.target.closest(".avatar.cliquable"); if (!a) return;
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault(); e.stopPropagation();
+    $("fenetre-photo").showModal(); document.body.classList.add("modal");
+  }
+  document.addEventListener("click", ouvrirPhoto);
+  document.addEventListener("keydown", ouvrirPhoto);
+  $("fenetre-photo").addEventListener("click", () => $("fenetre-photo").close());
+  $("fenetre-photo").addEventListener("close", () => document.body.classList.remove("modal"));
 
   // Fenêtre de contact
   function ouvrirContact() { $("fenetre-contact").showModal(); document.body.classList.add("modal"); }

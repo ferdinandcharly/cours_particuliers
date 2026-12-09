@@ -320,7 +320,7 @@
   $("villes").addEventListener("input", () => { config.villes = $("villes").value.split(",").map(v => v.trim()).filter(Boolean); majEnregistrer(); });
   $("atouts").addEventListener("input", () => { config.atouts = $("atouts").value.split(",").map(a => a.trim()).filter(Boolean); majEnregistrer(); });
 
-  // Photo : recadrage carré (un peu vers le haut, où est le visage), 320 px, JPEG léger
+  // Photo : recadrage carré (un peu vers le haut, où est le visage), 640 px pour rester nette en grand, JPEG léger
   function afficherPhoto() {
     const a = $("apercu-photo");
     a.textContent = "F";
@@ -330,10 +330,10 @@
     const f = e.target.files[0]; if (!f) return;
     try {
       const img = await createImageBitmap(f);
-      const s = Math.min(img.width, img.height), t = 320, c = document.createElement("canvas");
+      const s = Math.min(img.width, img.height), t = 640, c = document.createElement("canvas");
       c.width = c.height = t;
       c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) * 0.3, s, s, 0, 0, t, t);
-      config.photo = c.toDataURL("image/jpeg", 0.82);
+      config.photo = c.toDataURL("image/jpeg", 0.85);
       afficherPhoto(); majEnregistrer();
     } catch (err) { toast("Image illisible : essayez une photo JPEG ou PNG.", "err"); }
     e.target.value = "";
