@@ -42,6 +42,13 @@
   a { color:var(--bleu); }
   details summary { cursor:pointer; font-weight:600; }
   ol { padding-left:20px; margin:10px 0 0; font-size:14px; }
+  .nav { position:sticky; top:0; z-index:5; display:flex; gap:6px; background:var(--fond); padding:8px 0 14px; }
+  .nav button { flex:1; font:inherit; font-weight:600; font-size:15px; padding:10px 8px; border-radius:10px; border:1.5px solid var(--trait); background:var(--bloc); color:var(--encre); cursor:pointer; }
+  .nav button[aria-current="page"] { background:var(--bleu-btn); border-color:var(--bleu-btn); color:#fff; }
+  [data-onglet][hidden] { display:none; }
+  details + details { margin-top:10px; padding-top:10px; border-top:1px solid var(--trait); }
+  details p { font-size:14px; margin:8px 0 0; color:var(--gris); }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:13px; background:var(--fond); padding:1px 5px; border-radius:5px; }
   .qr { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
   #qr { background:#fff; padding:12px; border-radius:12px; line-height:0; }
   .lien { font-family:ui-monospace,Consolas,monospace; font-size:13px; word-break:break-all; background:var(--fond); border-radius:8px; padding:8px 10px; margin:0 0 12px; }
@@ -50,6 +57,11 @@
 <body>
 <main>
   <h1>Réglages</h1>
+  <nav class="nav" aria-label="Sections">
+    <button type="button" data-vers="reglages" aria-current="page">Réglages</button>
+    <button type="button" data-vers="qr">QR code</button>
+    <button type="button" data-vers="aide">Aide</button>
+  </nav>
 
   <!-- Verrou : rien n'est visible sans un jeton GitHub du compte propriétaire -->
   <section class="bloc verrou" id="verrou">
@@ -76,7 +88,7 @@
     </details>
   </section>
 
-  <div id="reglages" hidden>
+  <div id="reglages" data-onglet="reglages" hidden>
   <p class="sous">Les changements apparaissent sur <a href="./">la page</a> environ 1 minute après l'enregistrement.</p>
 
   <section class="bloc">
@@ -112,6 +124,9 @@
     <div class="statut" id="statut" role="status" hidden></div>
   </section>
 
+  </div>
+
+  <div data-onglet="qr" hidden>
   <section class="bloc">
     <h2>QR code d'accès</h2>
     <p class="aide" style="margin:0 0 12px">Seules les personnes qui ont ce lien (QR scanné ou lien partagé par un parent) peuvent voir la page. L'adresse seule, sans le code, affiche « Page réservée ».</p>
@@ -124,7 +139,55 @@
         <button class="btn sec" id="nouveau-code" type="button">Nouveau code</button>
       </div>
     </div>
-    <p class="aide">« Nouveau code » puis « Enregistrer » : tous les anciens QR arrêtent de marcher, même chez ceux qui ont déjà ouvert la page. À faire si le QR circule trop.</p>
+    <p class="aide">« Nouveau code » : tous les anciens QR et liens arrêtent de marcher, même chez ceux qui ont déjà ouvert la page. À faire si le lien circule trop. Pensez à réimprimer le QR.</p>
+    <div class="statut" id="statut-qr" role="status" hidden></div>
+  </section>
+  </div>
+
+  <div data-onglet="aide" hidden>
+  <section class="bloc">
+    <h2>Admin</h2>
+    <details><summary>« Jeton refusé ou expiré »</summary>
+      <p>Le jeton expire (90 jours par défaut). Créez-en un nouveau (marche à suivre dans « Créer un jeton » sur l'écran de connexion) puis collez-le. Le code d'accès ne change pas.</p></details>
+    <details><summary>« Ce jeton n'est pas celui du propriétaire »</summary>
+      <p>Le jeton a été créé depuis un autre compte GitHub. Connectez-vous sur github.com avec <b>ferdinandcharly</b> et recréez-le.</p></details>
+    <details><summary>« Impossible de lire config.json (erreur 404) »</summary>
+      <p>Le jeton n'a pas accès au dépôt. Sur GitHub, modifiez le jeton : Repository access › Only select repositories › <b>cours_particuliers</b>.</p></details>
+    <details><summary>« Échec de l'enregistrement : jeton refusé ou sans le droit d'écriture »</summary>
+      <p>Il manque la permission. Modifiez le jeton : Repository permissions › <b>Contents › Read and write</b>.</p></details>
+    <details><summary>« Échec de l'enregistrement : erreur 409 »</summary>
+      <p>Le fichier a été modifié ailleurs entre-temps (autre appareil, modification sur GitHub). Rechargez cette page et refaites le changement.</p></details>
+    <details><summary>« Code d'accès incorrect »</summary>
+      <p>Le code est la fin du lien du QR, après <code>#k=</code> (10 caractères). Sur un appareil déjà connecté, il est affiché dans l'onglet QR code. S'il est vraiment perdu, voir ci-dessous.</p></details>
+    <details><summary>J'ai perdu le code d'accès</summary>
+      <p>Les réglages chiffrés sont alors illisibles, il faut repartir de zéro : collez votre jeton sur l'écran de connexion (onglet Réglages), revenez ici puis cliquez ci-dessous. Un nouveau code est créé, les réglages sont vides, à remplir et enregistrer. Les anciens QR ne marcheront plus.</p>
+      <button class="btn sec" id="reinitialiser" type="button" style="margin-top:8px">Repartir de zéro</button></details>
+    <details><summary>Je change de téléphone ou d'ordinateur</summary>
+      <p>Ouvrez l'admin sur le nouvel appareil, collez le jeton et le code d'accès. Sur l'ancien, cliquez « Se déconnecter » en bas de cette page.</p></details>
+    <details><summary>Téléphone perdu ou jeton volé</summary>
+      <p>Sur github.com : Settings › Developer settings › Personal access tokens › Fine-grained tokens › supprimez le jeton. Il ne marche plus immédiatement. Créez-en un nouveau. Par prudence, faites aussi « Nouveau code » dans l'onglet QR code.</p></details>
+  </section>
+
+  <section class="bloc">
+    <h2>Page des parents</h2>
+    <details><summary>Mes changements n'apparaissent pas</summary>
+      <p>GitHub met en général 1 minute à publier, parfois jusqu'à 5. Rechargez la page. Pour vérifier qu'un enregistrement est bien parti : github.com › cours_particuliers › onglet <b>Actions</b> (une coche verte = publié).</p></details>
+    <details><summary>Un parent voit « Page réservée »</summary>
+      <p>Il a ouvert l'adresse sans le code (tapée à la main ou lien coupé). Renvoyez-lui le lien complet de l'onglet QR code, ou le QR.</p></details>
+    <details><summary>Un parent voit « Ce QR code n'est plus valide »</summary>
+      <p>Le code a été changé depuis son passage. Envoyez-lui le nouveau lien ou le nouveau QR.</p></details>
+    <details><summary>WhatsApp ou SMS ouvre le mauvais numéro</summary>
+      <p>Vérifiez le numéro dans Réglages › Infos : format international sans + ni espaces (06 12 34 56 78 → 33612345678).</p></details>
+    <details><summary>Je reçois trop d'appels</summary>
+      <p>Décochez « Je prends de nouveaux élèves » (la page affiche « Complet »). Si le lien circule trop : onglet QR code › Nouveau code.</p></details>
+  </section>
+
+  <section class="bloc">
+    <h2>Fichiers sur l'ordinateur</h2>
+    <details><summary>Je modifie le site à la main</summary>
+      <p>Dans <code>C:\Etudes\Cours_particuliers</code>, faites toujours <code>git pull</code> avant de modifier, sinon vous écrasez les réglages enregistrés depuis l'admin. Puis <code>git add -A</code>, <code>git commit -m "…"</code>, <code>git push</code>.</p></details>
+    <details><summary>Je veux revenir à une version précédente</summary>
+      <p>github.com › cours_particuliers › config.json › <b>History</b> montre chaque enregistrement. Le plus simple reste de corriger depuis l'admin et réenregistrer.</p></details>
   </section>
 
   <section class="bloc">
@@ -145,7 +208,7 @@
   const JOURS_LONGS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
   const VIDE = { numero: "", tarif: "", nouveauxEleves: true, annonce: "", dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] } };
   const $ = id => document.getElementById(id);
-  let config = null, sha = null, jeton = "", code = "";
+  let config = null, sha = null, jeton = "", code = "", ouvert = false, onglet = "reglages", reinit = false;
 
   const lire = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
   const ecrire = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
@@ -200,6 +263,7 @@
     code = $("code").value.trim() || lire("code_acces_admin");
     if (!jeton) { if (!auto) statut("Collez votre jeton GitHub.", "err", "statut-verrou"); return; }
     statut("Vérification…", "ok", "statut-verrou");
+    let codeVerifie = false;
     try {
       const u = await fetch("https://api.github.com/user", { headers: entetes(), cache: "no-store" });
       if (!u.ok) throw new Error("Jeton refusé ou expiré.");
@@ -209,9 +273,13 @@
       if (!r.ok) throw new Error("Impossible de lire config.json (erreur " + r.status + ").");
       const d = await r.json(); sha = d.sha;
       const brut = JSON.parse(deB64(d.content));
-      if (Chiffre.estChiffre(brut)) {
+      if (reinit) {
+        config = JSON.parse(JSON.stringify(VIDE));
+        code = Chiffre.nouveauCode();
+        statut("Nouveau départ : nouveau code créé, réglages vides. Remplissez-les puis « Enregistrer ».", "ok");
+      } else if (Chiffre.estChiffre(brut)) {
         if (!code) throw new Error("Entrez le code d'accès du QR (visible dans les réglages d'un appareil déjà connecté).");
-        try { config = await Chiffre.dechiffrer(brut, code); }
+        try { config = await Chiffre.dechiffrer(brut, code); codeVerifie = true; }
         catch (e) { throw new Error("Code d'accès incorrect."); }
       } else {
         // Ancien format en clair : premier code créé, le prochain enregistrement chiffrera tout
@@ -225,14 +293,15 @@
       statut(e.message, "err", "statut-verrou");
       return;
     }
-    if ($("memoriser").checked) { ecrire("gh_jeton", jeton); ecrire("code_acces_admin", code); }
+    // Un code neuf n'est mémorisé qu'au premier enregistrement réussi
+    if ($("memoriser").checked) { ecrire("gh_jeton", jeton); if (codeVerifie) ecrire("code_acces_admin", code); }
     $("jeton").value = ""; $("code").value = "";
-    $("verrou").hidden = true; $("reglages").hidden = false;
+    ouvert = true; afficherOnglet();
     remplir();
   }
 
-  $("enregistrer").addEventListener("click", async () => {
-    statut("Enregistrement…", "ok");
+  async function enregistrer(id = "statut") {
+    statut("Enregistrement…", "ok", id);
     try {
       const contenu = JSON.stringify(await Chiffre.chiffrer(recuperer(), code), null, 2) + "\n";
       const g = await fetch(API, { headers: entetes(), cache: "no-store" });
@@ -243,33 +312,57 @@
       if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "jeton refusé ou sans le droit d'écriture" : "erreur " + r.status);
       sha = (await r.json()).content.sha;
       if (lire("gh_jeton")) ecrire("code_acces_admin", code);
-      statut("Enregistré. La page sera à jour dans environ 1 minute.", "ok");
+      statut("Enregistré. La page sera à jour dans environ 1 minute.", "ok", id);
+      return true;
     } catch (e) {
-      statut("Échec de l'enregistrement : " + e.message + ".", "err");
+      statut("Échec de l'enregistrement : " + e.message + ".", "err", id);
+      return false;
     }
+  }
+  $("enregistrer").addEventListener("click", () => enregistrer());
+
+  // Onglets : l'aide est toujours visible, le reste seulement une fois déverrouillé
+  function afficherOnglet() {
+    document.querySelectorAll(".nav button").forEach(b => b.dataset.vers === onglet ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    document.querySelectorAll("[data-onglet]").forEach(el => el.hidden = el.dataset.onglet !== onglet || (!ouvert && onglet !== "aide"));
+    $("verrou").hidden = ouvert || onglet === "aide";
+  }
+  document.querySelector(".nav").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    onglet = b.dataset.vers; afficherOnglet(); scrollTo(0, 0);
   });
 
   $("copier").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(lienAcces()); statut("Lien copié.", "ok"); }
-    catch (e) { statut("Copie impossible : sélectionnez le lien à la main.", "err"); }
+    try { await navigator.clipboard.writeText(lienAcces()); statut("Lien copié.", "ok", "statut-qr"); }
+    catch (e) { statut("Copie impossible : sélectionnez le lien à la main.", "err", "statut-qr"); }
   });
   $("png").addEventListener("click", () => {
     const c = $("qr").querySelector("canvas"); if (!c) return;
     const a = document.createElement("a");
     a.href = c.toDataURL("image/png"); a.download = "qr-cours-particuliers.png"; a.click();
   });
-  $("nouveau-code").addEventListener("click", () => {
+  $("nouveau-code").addEventListener("click", async () => {
+    if (!confirm("Créer un nouveau code ? Tous les anciens QR et liens arrêteront de marcher.")) return;
+    const ancien = code;
     code = Chiffre.nouveauCode();
-    dessinerQR();
-    statut("Nouveau code créé. Cliquez sur « Enregistrer » pour l'activer : les anciens QR ne marcheront plus.", "ok");
+    if (await enregistrer("statut-qr")) dessinerQR(); else code = ancien;
   });
   $("deconnecter").addEventListener("click", () => {
     ecrire("gh_jeton", ""); ecrire("code_acces_admin", "");
     location.reload();
   });
 
+  $("reinitialiser").addEventListener("click", async () => {
+    if (!jeton && !$("jeton").value.trim() && !lire("gh_jeton")) { alert("Collez d'abord votre jeton sur l'écran de connexion (onglet Réglages)."); return; }
+    if (!confirm("Repartir de zéro ? Les réglages actuels seront remplacés et les anciens QR ne marcheront plus.")) return;
+    reinit = true; ouvert = false; onglet = "reglages";
+    await deverrouiller(false);
+    reinit = false; afficherOnglet();
+  });
+
   $("deverrouiller").addEventListener("click", () => deverrouiller(false));
   $("jeton").addEventListener("keydown", e => { if (e.key === "Enter") deverrouiller(false); });
+  afficherOnglet();
   if (lire("gh_jeton")) deverrouiller(true);
 </script>
 </body>
