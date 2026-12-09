@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferdinand – Cours particuliers collège</title>
+<meta name="description" content="Cours particuliers collège (6e à 3e) en maths, physique-chimie et anglais, à domicile au nord de Lyon ou en visio.">
+<meta property="og:title" content="Cours particuliers collège – Ferdinand">
+<meta property="og:description" content="Maths, physique-chimie, anglais. De la 6e à la 3e, à domicile au nord de Lyon ou en visio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ferdinandcharly.github.io/cours_particuliers/">
+<meta name="theme-color" content="#1F3BB3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3BB3'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='18' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  try { const t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  :root { --bleu:#1F3BB3; --bleu-btn:#1F3BB3; --bleu-clair:#E8EDFB; --vert:#1F7A4D; --vert-btn:#1F7A4D; --vert-clair:#E3F3EA; --encre:#14182B; --gris:#5A6178; --trait:#E3E7F0; --fond:#F6F8FC; --bloc:#fff; --non:#F0F1F5; --non-txt:#8A90A3; --alerte:#FFF4D6; --alerte-txt:#6B4E00; color-scheme:light; }
+  :root[data-theme="dark"] { --bleu:#8FA6FF; --bleu-btn:#3552D4; --bleu-clair:#1E2748; --vert:#5FD39A; --vert-btn:#1F7A4D; --vert-clair:#173327; --encre:#E8EBF4; --gris:#A3AAC0; --trait:#2A3147; --fond:#0E1220; --bloc:#161B2B; --non:#1D2335; --non-txt:#5E667E; --alerte:#3A2F10; --alerte-txt:#FFD979; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--encre); background:var(--fond); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  main { max-width:600px; margin:0 auto; padding:0 18px 56px; }
+
+  header { padding:36px 0 24px; }
+  .profil { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+  .avatar { width:48px; height:48px; border-radius:50%; background:var(--bleu-btn); color:#fff; display:grid; place-items:center; font-weight:800; font-size:20px; }
+  .profil b { display:block; font-size:17px; }
+  .profil span { color:var(--gris); font-size:14px; }
+  h1 { font-size:clamp(30px,8vw,40px); line-height:1.08; letter-spacing:-.02em; margin:0 0 12px; }
+  .intro { font-size:17px; color:var(--gris); margin:0; }
+
+  .carte-bloc { background:var(--bloc); border:1px solid var(--trait); border-radius:18px; padding:20px; margin-bottom:14px; }
+  h2 { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gris); margin:0 0 12px; }
+  .carte-bloc p { margin:0; font-size:16px; }
+
+  /* Formulaire de contact */
+  .contact { border:2px solid var(--bleu); }
+  .contact h2 { color:var(--bleu); }
+  .champ { margin-bottom:14px; }
+  .champ > span { display:block; font-size:14px; font-weight:600; margin-bottom:6px; }
+  .options { display:flex; flex-wrap:wrap; gap:8px; }
+  .options label { position:relative; }
+  .options input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .options label span { display:inline-block; padding:9px 14px; border-radius:999px; border:1.5px solid var(--trait); background:var(--bloc); color:var(--encre); font-size:15px; font-weight:500; cursor:pointer; }
+  .options input:checked + span { background:var(--bleu-btn); border-color:var(--bleu-btn); color:#fff; }
+  .options input:focus-visible + span { outline:3px solid #9DB3F0; outline-offset:2px; }
+  .apercu { background:var(--fond); border-radius:12px; padding:12px 14px; font-size:14px; color:var(--gris); margin:4px 0 14px; }
+  .boutons { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .btn { display:block; text-align:center; text-decoration:none; font-weight:700; font-size:16px; padding:14px 10px; border-radius:12px; }
+  .btn-wa { background:var(--vert-btn); color:#fff; }
+  .btn-sms { background:var(--bleu-btn); color:#fff; }
+  .btn-tel { grid-column:1 / -1; background:transparent; color:var(--bleu); border:1.5px solid var(--bleu); }
+
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:var(--bleu-clair); color:var(--bleu); font-weight:600; padding:6px 14px; border-radius:999px; font-size:15px; }
+
+  /* Tableau des disponibilités */
+  table.dispos { width:100%; border-collapse:separate; border-spacing:4px; table-layout:fixed; }
+  .dispos th { font-size:13px; font-weight:600; color:var(--gris); padding:2px 0; }
+  .dispos th[scope=row] { text-align:left; width:86px; font-size:13px; }
+  .dispos td { height:34px; border-radius:8px; text-align:center; font-size:13px; font-weight:700; }
+  .dispos td.oui { background:var(--vert-clair); color:var(--vert); }
+  .dispos td.non { background:var(--non); color:var(--non-txt); }
+  .legende { display:flex; gap:16px; font-size:13px; color:var(--gris); margin-top:10px; }
+  .legende i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:6px; }
+
+  .etapes { margin:0; padding:0; list-style:none; counter-reset:e; }
+  .etapes li { counter-increment:e; display:flex; gap:12px; font-size:16px; padding:6px 0; }
+  .etapes li::before { content:counter(e); flex:0 0 26px; height:26px; border-radius:50%; background:var(--bleu-clair); color:var(--bleu); font-weight:700; font-size:14px; display:grid; place-items:center; }
+
+  .tarif { font-size:32px; font-weight:800; }
+  .tarif small { font-size:16px; font-weight:500; color:var(--gris); }
+  .zone-carte { margin-top:14px; }
+  .profil { justify-content:space-between; }
+  .profil > div:first-child { display:flex; align-items:center; gap:12px; }
+  .theme { width:44px; height:44px; border-radius:50%; border:1px solid var(--trait); background:var(--bloc); color:var(--encre); display:grid; place-items:center; cursor:pointer; }
+  .annonce { background:var(--alerte); color:var(--alerte-txt); border-radius:14px; padding:12px 16px; font-size:15px; font-weight:500; margin-bottom:14px; }
+  .annonce[hidden] { display:none; }
+  .zone-carte rect { fill:var(--fond); }
+  .zone-carte g { fill:var(--encre); stroke:var(--fond); }
+  .zone-carte text[font-style] { fill:var(--bleu); }
+  .zone-carte path { stroke:color-mix(in srgb, var(--bleu) 45%, transparent); }
+  footer { text-align:center; color:var(--gris); font-size:14px; margin-top:28px; }
+
+  .barre { position:fixed; left:0; right:0; bottom:0; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--fond) 94%, transparent); backdrop-filter:blur(8px); border-top:1px solid var(--trait); display:none; }
+  .barre a { max-width:600px; margin:0 auto; }
+  @media (max-width:700px) { .barre { display:block; } main { padding-bottom:100px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="profil">
+      <div><div class="avatar" aria-hidden="true">F</div><div><b>Ferdinand</b><span>Cours particuliers · collège</span></div></div>
+      <button class="theme" id="theme" type="button" aria-label="Changer de thème (clair ou sombre)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+    <h1>Besoin d'aide pour réviser ?</h1>
+    <p class="intro">Je donne des cours aux collégiens, de la 6e à la 3e, en maths, physique-chimie et anglais. À domicile au nord de Lyon ou en visio.</p>
+  </header>
+
+  <div class="annonce" id="annonce" hidden></div>
+
+  <section class="carte-bloc contact" id="contact">
+    <h2>Me contacter</h2>
+    <div class="champ">
+      <span>Classe de votre enfant</span>
+      <div class="options" role="radiogroup">
+        <label><input type="radio" name="classe" value="6e"><span>6e</span></label>
+        <label><input type="radio" name="classe" value="5e"><span>5e</span></label>
+        <label><input type="radio" name="classe" value="4e"><span>4e</span></label>
+        <label><input type="radio" name="classe" value="3e"><span>3e</span></label>
+      </div>
+    </div>
+    <div class="champ">
+      <span>Matière(s)</span>
+      <div class="options">
+        <label><input type="checkbox" name="matiere" value="maths"><span>Maths</span></label>
+        <label><input type="checkbox" name="matiere" value="physique-chimie"><span>Physique-chimie</span></label>
+        <label><input type="checkbox" name="matiere" value="anglais"><span>Anglais</span></label>
+      </div>
+    </div>
+    <div class="champ">
+      <span>Lieu</span>
+      <div class="options" role="radiogroup">
+        <label><input type="radio" name="lieu" value="à domicile"><span>À domicile</span></label>
+        <label><input type="radio" name="lieu" value="en visio"><span>En visio</span></label>
+      </div>
+    </div>
+    <div class="apercu" id="apercu" aria-live="polite"></div>
+    <div class="boutons">
+      <a class="btn btn-wa" id="btn-wa" href="#">WhatsApp</a>
+      <a class="btn btn-sms" id="btn-sms" href="#">SMS</a>
+      <a class="btn btn-tel" href="tel:+33623748082">Appeler · 06 23 74 80 82</a>
+    </div>
+  </section>
+
+  <section class="carte-bloc">
+    <h2>Disponibilités</h2>
+    <table class="dispos" id="dispos" aria-label="Disponibilités de la semaine"></table>
+    <div class="legende"><span><i style="background:var(--vert-clair);border:1px solid var(--vert)"></i>Disponible</span><span><i style="background:var(--non)"></i>Pas disponible</span></div>
+  </section>
+
+  <section class="carte-bloc">
+    <h2>Comment ça se passe</h2>
+    <ol class="etapes">
+      <li>On échange pour voir où en est votre enfant et ce qui bloque.</li>
+      <li>On cale un créneau régulier, à domicile ou en visio.</li>
+      <li>On reprend les bases et on prépare les contrôles et le brevet.</li>
+    </ol>
+  </section>
+
+  <section class="carte-bloc">
+    <h2>Tarif</h2>
+    <div class="tarif"><span id="tarif">–</span> € <small>/ heure</small></div>
+  </section>
+
+  <section class="carte-bloc">
+    <h2>Zone</h2>
+    <p>À domicile au nord de Lyon : Caluire, Villeurbanne, Vaulx-en-Velin, Rillieux, Sathonay, Cailloux-sur-Fontaines, Neuville, Albigny, Saint-Cyr, Lyon 4e. Ailleurs, en visio.</p>
+    <div class="zone-carte"><svg viewBox="0 0 400 420" width="100%" role="img" aria-label="Carte de la zone de déplacement au nord de Lyon"><rect x="1" y="1" width="398" height="418" rx="14" fill="#F6F8FC" stroke="#1F3BB3" stroke-width="2" stroke-dasharray="8 6"></rect><path d="M85 0C88 60 85 120 95 160S135 200 125 240S95 300 70 340S30 360 0 365" fill="none" stroke="#A9C4EE" stroke-width="9" stroke-linecap="round"></path><path d="M400 280C340 285 300 300 240 320S170 350 145 380S140 410 140 420" fill="none" stroke="#A9C4EE" stroke-width="9" stroke-linecap="round"></path><g font-family="Inter, sans-serif" font-size="14" fill="#14182B" stroke="#F6F8FC" stroke-width="4" paint-order="stroke"><text x="104" y="118" font-style="italic" fill="#3F6FC2" transform="rotate(80 104 118)">Saône</text><text x="282" y="290" font-style="italic" fill="#3F6FC2" transform="rotate(-12 282 290)">Rhône</text><circle cx="100" cy="22" r="4"></circle><text x="108" y="26">Neuville-sur-Saône</text><circle cx="60" cy="55" r="4"></circle><text x="38" y="72">Albigny</text><circle cx="178" cy="105" r="4"></circle><text x="186" y="109">Cailloux-sur-Fontaines</text><circle cx="188" cy="210" r="4"></circle><text x="196" y="214">Sathonay-Camp</text><circle cx="330" cy="190" r="4"></circle><text x="330" y="178" text-anchor="middle">Rillieux-la-Pape</text><circle cx="30" cy="245" r="4"></circle><text x="38" y="249">Saint-Cyr-au-Mont-d'Or</text><circle cx="58" cy="385" r="4"></circle><text x="66" y="389">Lyon 4e</text><circle cx="315" cy="370" r="4"></circle><text x="315" y="392" text-anchor="middle">Vaulx-en-Velin</text><circle cx="215" cy="405" r="4"></circle><text x="223" y="409">Villeurbanne</text><text x="136" y="302" font-weight="700" font-size="16">Caluire-et-Cuire</text></g><circle cx="122" cy="306" r="8" fill="#1F3BB3" stroke="#fff" stroke-width="3"></circle></svg></div>
+  </section>
+
+  <footer>Ferdinand · 06 23 74 80 82</footer>
+</main>
+<div class="barre"><a class="btn btn-wa" id="btn-barre" href="#">Me contacter sur WhatsApp</a></div>
+
+<script>
+  // Réglages : modifiables depuis admin.html (ils sont dans config.json)
+  const DEFAUT = {
+    numero: "33623748082",
+    tarif: "[XX]",
+    nouveauxEleves: true,
+    annonce: "",
+    dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,1,0,0,0,0], "Soir": [1,1,1,1,1,0,0] }
+  };
+  const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
+  const JOURS_LONGS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+  let CONFIG = DEFAUT;
+
+  // Thème
+  document.getElementById("theme").addEventListener("click", () => {
+    const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+
+  function afficherDispos(dispos) {
+    let h = "<thead><tr><td></td>" + JOURS.map((j, i) => `<th scope="col" title="${JOURS_LONGS[i]}">${j}</th>`).join("") + "</tr></thead><tbody>";
+    for (const [moment, jours] of Object.entries(dispos)) {
+      h += `<tr><th scope="row">${moment}</th>` + jours.map((v, i) =>
+        `<td class="${v ? "oui" : "non"}" aria-label="${JOURS_LONGS[i]} ${moment} : ${v ? "disponible" : "pas disponible"}">${v ? "✓" : ""}</td>`).join("") + "</tr>";
+    }
+    document.getElementById("dispos").innerHTML = h + "</tbody>";
+  }
+
+  function liste(mots) {
+    return mots.length < 2 ? mots.join("") : mots.slice(0, -1).join(", ") + " et " + mots[mots.length - 1];
+  }
+  function message() {
+    const classe = document.querySelector('input[name="classe"]:checked')?.value;
+    const lieu = document.querySelector('input[name="lieu"]:checked')?.value;
+    const matieres = [...document.querySelectorAll('input[name="matiere"]:checked')].map(e => e.value);
+    let m = "Bonjour Ferdinand, je souhaite des cours particuliers";
+    if (matieres.length) m += " de " + liste(matieres);
+    if (classe) m += " pour mon enfant en " + classe;
+    if (lieu) m += ", " + lieu;
+    return m + ". Pouvez-vous me recontacter ?";
+  }
+  function maj() {
+    const m = message(), e = encodeURIComponent(m), n = CONFIG.numero;
+    document.getElementById("apercu").textContent = "Message : « " + m + " »";
+    document.getElementById("btn-wa").href = `https://wa.me/${n}?text=${e}`;
+    document.getElementById("btn-barre").href = `https://wa.me/${n}?text=${e}`;
+    document.getElementById("btn-sms").href = `sms:+${n}?&body=${e}`;
+  }
+
+  function appliquer(c) {
+    CONFIG = Object.assign({}, DEFAUT, c);
+    document.getElementById("tarif").textContent = CONFIG.tarif;
+    const a = document.getElementById("annonce");
+    const texte = CONFIG.nouveauxEleves ? CONFIG.annonce
+      : "Complet pour le moment. Vous pouvez quand même m'écrire pour être prévenu dès qu'une place se libère." + (CONFIG.annonce ? " " + CONFIG.annonce : "");
+    a.textContent = texte; a.hidden = !texte;
+    afficherDispos(CONFIG.dispos);
+    maj();
+  }
+
+  document.querySelectorAll("#contact input").forEach(i => i.addEventListener("change", maj));
+  appliquer(DEFAUT);
+  fetch("config.json?v=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(appliquer)
+    .catch(() => {});
+</script>
+</body>
+</html>

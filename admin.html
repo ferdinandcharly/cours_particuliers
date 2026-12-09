@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Réglages – cours particuliers</title>
+<script>
+  try { const t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bleu:#1F3BB3; --bleu-btn:#1F3BB3; --vert:#1F7A4D; --vert-clair:#E3F3EA; --encre:#14182B; --gris:#5A6178; --trait:#E3E7F0; --fond:#F6F8FC; --bloc:#fff; --non:#F0F1F5; --non-txt:#8A90A3; --ok:#E3F3EA; --ok-txt:#1F5F3D; --err:#FDE7E7; --err-txt:#8A1C1C; color-scheme:light; }
+  :root[data-theme="dark"] { --bleu:#8FA6FF; --bleu-btn:#3552D4; --vert:#5FD39A; --vert-clair:#173327; --encre:#E8EBF4; --gris:#A3AAC0; --trait:#2A3147; --fond:#0E1220; --bloc:#161B2B; --non:#1D2335; --non-txt:#5E667E; --ok:#173327; --ok-txt:#8FE3B5; --err:#3A1717; --err-txt:#FFB0B0; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--fond); color:var(--encre); line-height:1.5; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 64px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .sous { color:var(--gris); margin:0 0 24px; }
+  .bloc { background:var(--bloc); border:1px solid var(--trait); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h2 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--gris); margin:0 0 12px; }
+  label.ligne { display:block; font-weight:600; font-size:14px; margin-bottom:6px; }
+  input[type=text], input[type=password], textarea { width:100%; font:inherit; color:var(--encre); background:var(--fond); border:1.5px solid var(--trait); border-radius:10px; padding:10px 12px; }
+  textarea { min-height:70px; resize:vertical; }
+  .aide { font-size:13px; color:var(--gris); margin:6px 0 0; }
+  .interrupteur { display:flex; align-items:center; gap:10px; font-weight:600; cursor:pointer; }
+  .interrupteur input { width:20px; height:20px; accent-color:var(--bleu-btn); }
+  table { width:100%; border-collapse:separate; border-spacing:4px; table-layout:fixed; }
+  th { font-size:13px; color:var(--gris); font-weight:600; }
+  th[scope=row] { text-align:left; width:86px; }
+  td button { width:100%; height:40px; border-radius:8px; border:1px solid var(--trait); background:var(--non); color:var(--non-txt); font:inherit; font-weight:700; cursor:pointer; }
+  td button[aria-pressed="true"] { background:var(--vert-clair); color:var(--vert); border-color:var(--vert); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { font:inherit; font-weight:700; font-size:15px; padding:12px 18px; border-radius:12px; border:1.5px solid var(--bleu-btn); background:var(--bleu-btn); color:#fff; cursor:pointer; }
+  .btn.sec { background:transparent; color:var(--bleu); }
+  .statut { border-radius:12px; padding:12px 14px; font-size:14px; margin-top:12px; }
+  .statut.ok { background:var(--ok); color:var(--ok-txt); }
+  .statut.err { background:var(--err); color:var(--err-txt); }
+  .statut[hidden] { display:none; }
+  a { color:var(--bleu); }
+  details summary { cursor:pointer; font-weight:600; }
+  ol { padding-left:20px; margin:10px 0 0; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Réglages</h1>
+  <p class="sous">Les changements apparaissent sur <a href="./">la page</a> environ 1 minute après l'enregistrement.</p>
+
+  <section class="bloc">
+    <h2>Élèves</h2>
+    <label class="interrupteur"><input type="checkbox" id="nouveaux"> Je prends de nouveaux élèves</label>
+    <p class="aide">Décoché : la page affiche « Complet pour le moment ».</p>
+  </section>
+
+  <section class="bloc">
+    <h2>Disponibilités</h2>
+    <table id="grille" aria-label="Disponibilités, cliquer pour changer"></table>
+    <p class="aide">Cliquez sur une case pour la passer en disponible ou pas.</p>
+  </section>
+
+  <section class="bloc">
+    <h2>Infos</h2>
+    <label class="ligne" for="tarif">Tarif (€ / heure)</label>
+    <input type="text" id="tarif" inputmode="decimal">
+    <div style="height:14px"></div>
+    <label class="ligne" for="annonce">Annonce en haut de la page (vide = rien)</label>
+    <textarea id="annonce" placeholder="Ex. : Pas de cours pendant les vacances de Noël."></textarea>
+    <div style="height:14px"></div>
+    <label class="ligne" for="numero">Numéro (format international, sans + ni espaces)</label>
+    <input type="text" id="numero" inputmode="numeric">
+    <p class="aide">06 23 74 80 82 s'écrit 33623748082.</p>
+  </section>
+
+  <section class="bloc">
+    <h2>Enregistrer</h2>
+    <div class="actions">
+      <button class="btn" id="enregistrer" type="button">Enregistrer sur GitHub</button>
+      <button class="btn sec" id="telecharger" type="button">Télécharger config.json</button>
+    </div>
+    <div class="statut" id="statut" role="status" hidden></div>
+  </section>
+
+  <section class="bloc">
+    <h2>Accès GitHub</h2>
+    <label class="ligne" for="jeton">Jeton d'accès (gardé uniquement sur cet appareil)</label>
+    <input type="password" id="jeton" autocomplete="off" placeholder="github_pat_…">
+    <div class="actions" style="margin-top:10px">
+      <button class="btn sec" id="garder" type="button">Garder le jeton</button>
+      <button class="btn sec" id="oublier" type="button">Oublier le jeton</button>
+    </div>
+    <details style="margin-top:14px">
+      <summary>Créer un jeton</summary>
+      <ol>
+        <li>GitHub › Settings › Developer settings › Personal access tokens › <b>Fine-grained tokens</b> › Generate new token.</li>
+        <li>Repository access : <b>Only select repositories</b> › cours_particuliers.</li>
+        <li>Permissions › Repository permissions › <b>Contents : Read and write</b>.</li>
+        <li>Générez, copiez le jeton et collez-le ici.</li>
+      </ol>
+    </details>
+  </section>
+</main>
+
+<script>
+  const DEPOT = "ferdinandcharly/cours_particuliers";
+  const FICHIER = "config.json";
+  const API = `https://api.github.com/repos/${DEPOT}/contents/${FICHIER}`;
+  const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
+  const JOURS_LONGS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+  const $ = id => document.getElementById(id);
+  let config = null, sha = null;
+
+  const lire = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const ecrire = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+
+  function statut(texte, type) { const s = $("statut"); s.textContent = texte; s.className = "statut " + type; s.hidden = false; }
+
+  const enB64 = t => btoa(unescape(encodeURIComponent(t)));
+  const deB64 = b => decodeURIComponent(escape(atob(b.replace(/\n/g, ""))));
+  const entetes = () => ({ "Authorization": "Bearer " + lire("gh_jeton"), "Accept": "application/vnd.github+json" });
+
+  function dessinerGrille() {
+    let h = "<thead><tr><td></td>" + JOURS.map((j, i) => `<th scope="col" title="${JOURS_LONGS[i]}">${j}</th>`).join("") + "</tr></thead><tbody>";
+    for (const [moment, jours] of Object.entries(config.dispos)) {
+      h += `<tr><th scope="row">${moment}</th>` + jours.map((v, i) =>
+        `<td><button type="button" data-m="${moment}" data-j="${i}" aria-pressed="${!!v}" aria-label="${JOURS_LONGS[i]} ${moment}">${v ? "✓" : ""}</button></td>`).join("") + "</tr>";
+    }
+    $("grille").innerHTML = h + "</tbody>";
+  }
+  $("grille").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const ligne = config.dispos[b.dataset.m], j = +b.dataset.j;
+    ligne[j] = ligne[j] ? 0 : 1;
+    dessinerGrille();
+  });
+
+  function remplir() {
+    $("nouveaux").checked = config.nouveauxEleves !== false;
+    $("tarif").value = config.tarif ?? "";
+    $("annonce").value = config.annonce ?? "";
+    $("numero").value = config.numero ?? "";
+    dessinerGrille();
+  }
+  function recuperer() {
+    config.nouveauxEleves = $("nouveaux").checked;
+    config.tarif = $("tarif").value.trim();
+    config.annonce = $("annonce").value.trim();
+    config.numero = $("numero").value.replace(/\D/g, "");
+    return JSON.stringify(config, null, 2) + "\n";
+  }
+
+  async function charger() {
+    if (lire("gh_jeton")) {
+      try {
+        const r = await fetch(API, { headers: entetes(), cache: "no-store" });
+        if (r.ok) { const d = await r.json(); sha = d.sha; config = JSON.parse(deB64(d.content)); remplir(); return; }
+        if (r.status === 401) statut("Jeton refusé : vérifiez-le ou créez-en un nouveau.", "err");
+      } catch (e) {}
+    }
+    try {
+      const r = await fetch(FICHIER + "?v=" + Date.now(), { cache: "no-store" });
+      config = await r.json();
+    } catch (e) {
+      config = { numero: "33623748082", tarif: "", nouveauxEleves: true, annonce: "", dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] } };
+    }
+    remplir();
+  }
+
+  $("enregistrer").addEventListener("click", async () => {
+    const contenu = recuperer();
+    if (!lire("gh_jeton")) { statut("Ajoutez d'abord votre jeton GitHub (en bas), ou utilisez « Télécharger config.json ».", "err"); return; }
+    statut("Enregistrement…", "ok");
+    try {
+      const g = await fetch(API, { headers: entetes(), cache: "no-store" });
+      if (g.ok) sha = (await g.json()).sha; else if (g.status === 404) sha = null;
+      const corps = { message: "Mise à jour des réglages", content: enB64(contenu) };
+      if (sha) corps.sha = sha;
+      const r = await fetch(API, { method: "PUT", headers: entetes(), body: JSON.stringify(corps) });
+      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "jeton refusé ou sans le droit d'écriture" : "erreur " + r.status);
+      sha = (await r.json()).content.sha;
+      statut("Enregistré. La page sera à jour dans environ 1 minute.", "ok");
+    } catch (e) {
+      statut("Échec de l'enregistrement : " + e.message + ".", "err");
+    }
+  });
+
+  $("telecharger").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([recuperer()], { type: "application/json" }));
+    a.download = "config.json"; a.click();
+    statut("Fichier téléchargé : remplacez config.json dans le dépôt GitHub.", "ok");
+  });
+
+  $("jeton").value = lire("gh_jeton");
+  $("garder").addEventListener("click", () => { ecrire("gh_jeton", $("jeton").value.trim()); statut("Jeton gardé sur cet appareil.", "ok"); charger(); });
+  $("oublier").addEventListener("click", () => { ecrire("gh_jeton", ""); $("jeton").value = ""; statut("Jeton supprimé de cet appareil.", "ok"); });
+
+  charger();
+</script>
+</body>
+</html>
