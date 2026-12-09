@@ -82,12 +82,13 @@
   .btn-copier { grid-column:1 / -1; background:transparent; color:var(--bleu); min-height:44px; font-size:15px; }
 
   /* Créneaux en mini-colonnes */
-  .semaine { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
-  .semaine div { display:flex; flex-direction:column; align-items:center; gap:4px; }
-  .semaine b { font-size:13px; color:var(--gris); }
-  .semaine i { display:block; width:100%; height:22px; border-radius:6px; background:var(--non); }
-  .semaine i.oui { background:var(--vert); }
-  .legende { display:flex; flex-wrap:wrap; column-gap:14px; font-size:13px; color:var(--gris); margin-top:10px; }
+  .semaine { list-style:none; margin:0; padding:0; }
+  .semaine li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--trait); }
+  .semaine li:first-child { padding-top:0; }
+  .semaine li:last-child { border-bottom:none; padding-bottom:0; }
+  .semaine b { font-size:16px; }
+  .semaine .moments { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+  .semaine .moment { background:var(--vert-clair); color:var(--vert); font-weight:600; font-size:14px; padding:5px 12px; border-radius:999px; }
 
   .gros { font-size:24px; font-weight:800; display:block; }
   .petit { font-size:14px; color:var(--gris); }
@@ -97,6 +98,7 @@
   .etapes li { counter-increment:e; display:flex; gap:12px; font-size:15px; padding:5px 0; }
   .etapes li::before { content:counter(e); flex:0 0 28px; height:28px; border-radius:50%; background:var(--bleu-clair); color:var(--bleu); font-weight:700; font-size:14px; display:grid; place-items:center; }
 
+  .note-methode { margin:12px 0 0; padding:12px 14px; border-radius:12px; background:var(--bleu-clair); font-size:15px; line-height:1.5; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
   .chip { background:var(--bleu-clair); color:var(--bleu); font-weight:600; padding:7px 12px; border-radius:999px; font-size:14px; }
 
@@ -177,8 +179,7 @@
 
     <section class="carte">
       <h2>Mes créneaux</h2>
-      <div class="semaine" id="semaine" role="img"></div>
-      <div class="legende"><span>De haut en bas : matin, après-midi, soir</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--vert);vertical-align:-1px;margin-right:5px"></i>disponible</span></div>
+      <ul class="semaine" id="semaine"></ul>
     </section>
 
     <div class="duo">
@@ -186,16 +187,13 @@
         <h2>Tarif</h2>
         <div class="tarif-ligne">
           <span class="gros"><span id="tarif">–</span> €</span>
-          <span class="petit" id="tarif-lieu">par heure</span>
-        </div>
-        <div class="tarif-ligne" id="bloc-visio" hidden>
-          <span class="gros"><span id="tarif-visio"></span> €</span>
-          <span class="petit">de l'heure en visio</span>
+          <span class="petit">par heure</span>
         </div>
       </section>
       <section class="carte">
         <h2>Lieu</h2>
-        <span class="moyen">À domicile ou en visio</span>
+        <span class="moyen">À domicile</span>
+        <span class="petit">au nord de Lyon</span>
       </section>
     </div>
 
@@ -203,15 +201,15 @@
       <h2>Comment ça se passe</h2>
       <ol class="etapes">
         <li>On échange pour voir où en est votre enfant et ce qui bloque.</li>
-        <li>On cale un créneau régulier, à domicile ou en visio.</li>
+        <li>On cale un créneau régulier, chez vous.</li>
         <li>On reprend les bases et on prépare les contrôles et le brevet.</li>
       </ol>
+      <p class="note-methode"><b>Je n'apporte pas de cours tout faits :</b> on travaille à partir des cours, exercices et contrôles de votre enfant, pour coller exactement à ce qu'il fait en classe.</p>
     </section>
 
     <section class="carte">
       <h2>Je me déplace à</h2>
       <div class="chips" id="villes"></div>
-      <p class="petit" style="margin:10px 0 0">Ailleurs, en visio.</p>
     </section>
 
     <button class="btn btn-sec partager" id="partager" type="button">Partager la page</button>
@@ -251,30 +249,15 @@
             <label><input type="checkbox" name="matiere" value="maths"><span>Maths</span></label>
             <label><input type="checkbox" name="matiere" value="physique-chimie"><span>Physique-chimie</span></label>
             <label><input type="checkbox" name="matiere" value="anglais"><span>Anglais</span></label>
-          </div>
-        </div>
-        <div class="bloc-q">
-          <p class="question">Plutôt pour… <small>(facultatif)</small></p>
-          <div class="options" role="radiogroup" aria-label="Besoin">
-            <label><input type="radio" name="besoin" value="pour reprendre les bases"><span>Reprendre les bases</span></label>
-            <label><input type="radio" name="besoin" value="pour un suivi régulier"><span>Un suivi régulier</span></label>
-            <label><input type="radio" name="besoin" value="pour préparer les contrôles"><span>Préparer les contrôles</span></label>
-            <label><input type="radio" name="besoin" value="pour préparer le brevet"><span>Préparer le brevet</span></label>
-            <label><input type="radio" name="besoin" value="pour aller plus loin"><span>Aller plus loin</span></label>
+            <label><input type="checkbox" name="matiere" value="SVT"><span>SVT</span></label>
+            <label><input type="checkbox" name="matiere" value="technologie"><span>Technologie</span></label>
           </div>
         </div>
       </div>
 
       <div class="etape" data-etape="2" hidden>
         <div class="bloc-q">
-          <p class="question">Où ?</p>
-          <div class="options" role="radiogroup" aria-label="Lieu">
-            <label><input type="radio" name="lieu" value="domicile"><span>À domicile</span></label>
-            <label><input type="radio" name="lieu" value="visio"><span>En visio</span></label>
-          </div>
-        </div>
-        <div class="bloc-q" id="bloc-commune" hidden>
-          <p class="question">Votre commune <small>(facultatif)</small></p>
+          <p class="question">Votre commune</p>
           <div class="options" role="radiogroup" aria-label="Commune" id="communes"></div>
         </div>
         <div class="bloc-q">
@@ -320,12 +303,11 @@
   const DEFAUT = {
     numero: "",
     tarif: "",
-    tarifVisio: "",
     nouveauxEleves: true,
     annonce: "",
     dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] },
     // Profil : texte par défaut tant qu'il n'a pas été modifié dans l'admin
-    presentation: "J'ai 18 ans, un bac STI2D mention très bien et une passion pour l'informatique. Ce que j'aime par-dessus tout, c'est aider et partager ce que je sais. Mes études m'ont permis de continuer à travailler les maths, la physique et l'anglais, et de bien maîtriser ces sujets : j'explique avec des mots simples, au rythme de votre enfant.",
+    presentation: "J'ai 18 ans, un bac STI2D mention très bien et une passion pour l'informatique. Ce que j'aime par-dessus tout, c'est aider et partager ce que je sais. Mes études m'ont permis de continuer à travailler les maths, les sciences, la techno et l'anglais, et de bien maîtriser ces sujets : j'explique avec des mots simples, au rythme de votre enfant.",
     atouts: ["Bac STI2D · mention très bien", "Passionné d'informatique", "18 ans"],
     photo: "",
     villes: ["Caluire", "Villeurbanne", "Vaulx-en-Velin", "Rillieux", "Sathonay", "Cailloux-sur-Fontaines", "Neuville", "Albigny", "Saint-Cyr", "Lyon 4e"]
@@ -354,10 +336,13 @@
     return l;
   }
   function afficherSemaine() {
-    const moments = Object.values(CONFIG.dispos);
-    $("semaine").innerHTML = JOURS.map((j, i) => `<div><b>${j}</b>${moments.map(m => `<i class="${m[i] ? "oui" : ""}"></i>`).join("")}</div>`).join("");
+    // Une ligne par jour disponible : « Mercredi    après-midi  soir »
+    const lignes = JOURS_LONGS.map((j, i) => {
+      const m = Object.entries(CONFIG.dispos).filter(([, jours]) => jours[i]).map(([nom]) => nom.toLowerCase());
+      return m.length ? `<li><b>${j}</b><span class="moments">${m.map(x => `<span class="moment">${x}</span>`).join("")}</span></li>` : "";
+    }).join("");
+    $("semaine").innerHTML = lignes || `<li><span class="petit">Aucun créneau libre pour le moment.</span></li>`;
     const l = creneauxDispo();
-    $("semaine").setAttribute("aria-label", l.length ? "Disponible : " + l.join(", ") : "Aucun créneau pour le moment");
     $("creneaux").innerHTML = l.length
       ? l.map(c => `<label><input type="checkbox" name="creneau" value="${echapper(c)}"><span>${echapper(c)}</span></label>`).join("")
       : `<p class="aide-txt" style="margin:0">Pas de créneau libre affiché pour le moment : précisez vos disponibilités dans le message.</p>`;
@@ -367,9 +352,6 @@
   function appliquer(c) {
     CONFIG = Object.assign({}, DEFAUT, c);
     $("tarif").textContent = CONFIG.tarif || "–";
-    $("tarif-visio").textContent = CONFIG.tarifVisio;
-    $("bloc-visio").hidden = !CONFIG.tarifVisio;
-    $("tarif-lieu").textContent = CONFIG.tarifVisio ? "de l'heure à domicile" : "par heure";
 
     // Profil (la photo est stockée chiffrée dans config.json, en image JPEG encodée)
     $("presentation").textContent = CONFIG.presentation;
@@ -405,15 +387,15 @@
 
   function composer() {
     const parent = $("prenom-parent").value.trim(), enfant = $("prenom-enfant").value.trim();
-    const classe = choix("classe"), besoin = choix("besoin"), lieu = choix("lieu"), commune = choix("commune");
+    const classe = choix("classe"), commune = choix("commune"), autre = !!document.querySelector('input[name="commune"]:checked') && !commune;
     const matieres = coches("matiere"), creneaux = coches("creneau").map(c => c.toLowerCase());
     let m = "Bonjour Ferdinand,\n\n";
     m += parent ? `Je m'appelle ${parent} et je vous contacte` : "Je vous contacte";
     m += enfant ? ` pour ${enfant}, en ${classe}.` : ` pour mon enfant, en ${classe}.`;
     // « de maths et d'anglais » : élision devant une voyelle
-    if (matieres.length) m += ` Nous cherchons des cours ${liste(matieres.map(x => (/^[aeiouy]/.test(x) ? "d'" : "de ") + x))}${besoin ? " " + besoin : ""}.`;
-    if (lieu === "domicile") m += ` Nous préférerions des cours à domicile${commune ? ", à " + commune : ""}.`;
-    if (lieu === "visio") m += " Des cours en visio nous conviendraient bien.";
+    if (matieres.length) m += ` Nous cherchons des cours ${liste(matieres.map(x => (/^[aeiouy]/.test(x) ? "d'" : "de ") + x))}.`;
+    if (commune) m += ` Nous habitons à ${commune}.`;
+    if (autre) m += " Nous habitons à [votre commune].";
     if (creneaux.length) m += ` ${majuscule(liste(creneaux))} nous arrangerai${creneaux.length > 1 ? "ent" : "t"}.`;
     m += "\n\nPouvez-vous me dire si c'est possible ? Merci !";
     if (parent) m += "\n" + parent;
@@ -432,7 +414,7 @@
   });
 
   // ---------- Étapes ----------
-  const etapePrete = () => [!!choix("classe"), coches("matiere").length > 0, !!choix("lieu"), true][etape];
+  const etapePrete = () => [!!choix("classe"), coches("matiere").length > 0, !!document.querySelector('input[name="commune"]:checked'), true][etape];
   function afficherEtape() {
     document.querySelectorAll(".etape").forEach(el => el.hidden = +el.dataset.etape !== etape);
     $("piste").style.width = ((etape + 1) / NB_ETAPES * 100) + "%";
@@ -440,7 +422,6 @@
     $("retour").hidden = etape === 0;
     $("suivant").hidden = etape === NB_ETAPES - 1;
     $("suivant").disabled = !etapePrete();
-    $("bloc-commune").hidden = choix("lieu") !== "domicile";
     if (etape === NB_ETAPES - 1) regenerer();
   }
   function changerEtape(n) {
@@ -451,7 +432,6 @@
     // une réponse modifiée relance la rédaction du message
     const et = e.target.closest(".etape");
     if (et && +et.dataset.etape < NB_ETAPES - 1) messageModifie = false;
-    $("bloc-commune").hidden = choix("lieu") !== "domicile";
     $("suivant").disabled = !etapePrete();
   });
   $("prenom-enfant").addEventListener("input", () => { messageModifie = false; });
