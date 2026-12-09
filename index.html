@@ -95,6 +95,31 @@
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
   .chip { background:var(--bleu-clair); color:var(--bleu); font-weight:600; padding:7px 12px; border-radius:999px; font-size:14px; }
 
+  /* Bloc repliable « Qui suis-je ? » */
+  .pli summary { list-style:none; display:flex; align-items:center; gap:14px; cursor:pointer; min-height:44px; }
+  .pli summary::-webkit-details-marker { display:none; }
+  .pli .avatar { width:56px; height:56px; font-size:24px; }
+  .pli-titre { flex:1; display:flex; flex-direction:column; }
+  .pli-titre b { font-size:17px; }
+  .pli-titre span { font-size:14px; color:var(--gris); }
+  .chevron { flex:none; color:var(--gris); transition:transform .2s; }
+  .pli[open] .chevron { transform:rotate(180deg); }
+  .pli[open] .pli-titre span { display:none; }
+  .pli p { margin:14px 0 0; font-size:15px; line-height:1.6; }
+
+  /* Fenêtre de contact : plein écran sur téléphone, grande fenêtre sur ordinateur */
+  .btn-ouvrir { width:100%; background:var(--bleu-btn); color:#fff; min-height:56px; font-size:17px; }
+  .fenetre { border:none; padding:0; margin:0; width:100%; max-width:100%; height:100dvh; max-height:100dvh; background:var(--fond); color:var(--encre); }
+  .fenetre::backdrop { background:rgba(10,14,30,.55); }
+  @media (min-width:700px) { .fenetre { margin:auto; width:560px; height:min(860px, 92dvh); border-radius:20px; } }
+  .fenetre-int { display:flex; flex-direction:column; height:100%; }
+  .fenetre-tete { display:flex; align-items:center; justify-content:space-between; padding:10px 8px 10px 18px; border-bottom:1px solid var(--trait); font-size:18px; }
+  .fermer { width:44px; height:44px; border:none; background:none; color:var(--encre); border-radius:50%; cursor:pointer; display:grid; place-items:center; }
+  .fenetre-corps { flex:1; overflow-y:auto; padding:18px; }
+  .fenetre-pied { margin:0; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--trait); background:var(--fond); }
+  .fenetre .question { font-size:21px; }
+  body.modal { overflow:hidden; }
+
   /* Profil */
   .avatar img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
   .moi { display:flex; gap:14px; align-items:flex-start; }
@@ -125,24 +150,77 @@
         <div><div class="avatar avatar-photo" aria-hidden="true">F</div><div><b>Ferdinand</b><span>Cours particuliers · collège</span></div></div>
         <button class="theme" id="theme" type="button" aria-label="Changer de thème (clair ou sombre)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
-      <h1>Maths, physique-chimie et anglais, de la 6e à la 3e.</h1>
-      <p class="intro">À domicile au nord de Lyon ou en visio.</p>
     </header>
 
     <div class="annonce" id="annonce" hidden></div>
 
-    <section class="carte" id="profil">
-      <h2>Qui suis-je ?</h2>
-      <div class="moi">
+    <details class="carte pli" id="profil">
+      <summary>
         <div class="avatar avatar-photo" aria-hidden="true">F</div>
-        <p id="presentation"></p>
-      </div>
+        <div class="pli-titre"><b>Qui suis-je ?</b><span>Toucher pour en savoir plus</span></div>
+        <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <p id="presentation"></p>
       <div class="chips moi-atouts" id="atouts"></div>
-    </section>
+    </details>
 
-    <!-- Contact en 4 étapes : les réponses construisent un message personnalisé -->
     <section class="carte contact" id="contact">
       <h2>Me contacter</h2>
+      <p class="petit" style="margin:0 0 12px">Quelques questions rapides pour préparer votre message.</p>
+      <button class="btn btn-ouvrir" id="ouvrir-contact" type="button">Me contacter</button>
+    </section>
+
+    <section class="carte">
+      <h2>Mes créneaux</h2>
+      <div class="semaine" id="semaine" role="img"></div>
+      <div class="legende"><span>De haut en bas : matin, après-midi, soir</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--vert);vertical-align:-1px;margin-right:5px"></i>disponible</span></div>
+    </section>
+
+    <div class="duo">
+      <section class="carte">
+        <h2>Tarif</h2>
+        <div class="tarif-ligne">
+          <span class="gros"><span id="tarif">–</span> €</span>
+          <span class="petit" id="tarif-lieu">par heure</span>
+        </div>
+        <div class="tarif-ligne" id="bloc-visio" hidden>
+          <span class="gros"><span id="tarif-visio"></span> €</span>
+          <span class="petit">de l'heure en visio</span>
+        </div>
+      </section>
+      <section class="carte">
+        <h2>Lieu</h2>
+        <span class="moyen">À domicile ou en visio</span>
+      </section>
+    </div>
+
+    <section class="carte">
+      <h2>Comment ça se passe</h2>
+      <ol class="etapes">
+        <li>On échange pour voir où en est votre enfant et ce qui bloque.</li>
+        <li>On cale un créneau régulier, à domicile ou en visio.</li>
+        <li>On reprend les bases et on prépare les contrôles et le brevet.</li>
+      </ol>
+    </section>
+
+    <section class="carte">
+      <h2>Je me déplace à</h2>
+      <div class="chips" id="villes"></div>
+      <p class="petit" style="margin:10px 0 0">Ailleurs, en visio.</p>
+    </section>
+
+    <button class="btn btn-sec partager" id="partager" type="button">Partager la page</button>
+    <footer id="pied">Ferdinand</footer>
+  </div>
+</main>
+<!-- Contact en 4 étapes, en grand : les réponses construisent un message personnalisé -->
+<dialog class="fenetre" id="fenetre-contact" aria-labelledby="titre-contact">
+  <div class="fenetre-int">
+    <div class="fenetre-tete">
+      <b id="titre-contact">Me contacter</b>
+      <button class="fermer" id="fermer-contact" type="button" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="fenetre-corps" id="corps-contact">
       <div class="progression"><div class="piste"><i id="piste"></i></div><span id="etape-txt">Étape 1 sur 4</span></div>
 
       <div class="etape" data-etape="0">
@@ -221,55 +299,13 @@
         </div>
       </div>
 
-      <div class="nav-etapes">
-        <button class="retour" id="retour" type="button" hidden>Retour</button>
-        <button class="suivant" id="suivant" type="button" disabled>Suivant</button>
-      </div>
-    </section>
-
-    <section class="carte">
-      <h2>Mes créneaux</h2>
-      <div class="semaine" id="semaine" role="img"></div>
-      <div class="legende"><span>De haut en bas : matin, après-midi, soir</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--vert);vertical-align:-1px;margin-right:5px"></i>disponible</span></div>
-    </section>
-
-    <div class="duo">
-      <section class="carte">
-        <h2>Tarif</h2>
-        <div class="tarif-ligne">
-          <span class="gros"><span id="tarif">–</span> €</span>
-          <span class="petit" id="tarif-lieu">par heure</span>
-        </div>
-        <div class="tarif-ligne" id="bloc-visio" hidden>
-          <span class="gros"><span id="tarif-visio"></span> €</span>
-          <span class="petit">de l'heure en visio</span>
-        </div>
-      </section>
-      <section class="carte">
-        <h2>Lieu</h2>
-        <span class="moyen">À domicile ou en visio</span>
-      </section>
     </div>
-
-    <section class="carte">
-      <h2>Comment ça se passe</h2>
-      <ol class="etapes">
-        <li>On échange pour voir où en est votre enfant et ce qui bloque.</li>
-        <li>On cale un créneau régulier, à domicile ou en visio.</li>
-        <li>On reprend les bases et on prépare les contrôles et le brevet.</li>
-      </ol>
-    </section>
-
-    <section class="carte">
-      <h2>Je me déplace à</h2>
-      <div class="chips" id="villes"></div>
-      <p class="petit" style="margin:10px 0 0">Ailleurs, en visio.</p>
-    </section>
-
-    <button class="btn btn-sec partager" id="partager" type="button">Partager la page</button>
-    <footer id="pied">Ferdinand</footer>
+    <div class="fenetre-pied nav-etapes">
+      <button class="retour" id="retour" type="button" hidden>Retour</button>
+      <button class="suivant" id="suivant" type="button" disabled>Suivant</button>
+    </div>
   </div>
-</main>
+</dialog>
 <div class="barre" id="barre"><button class="btn" id="aller-contact" type="button" style="width:100%">Me contacter</button></div>
 
 <script src="chiffre.js"></script>
@@ -286,11 +322,11 @@
     // Profil : texte par défaut tant qu'il n'a pas été modifié dans l'admin
     presentation: "J'ai 18 ans, un bac STI2D mention très bien et une passion pour l'informatique. Ce que j'aime par-dessus tout, c'est aider et partager ce que je sais. Mes études m'ont permis de continuer à travailler les maths, la physique et l'anglais, et de bien maîtriser ces sujets : j'explique avec des mots simples, au rythme de votre enfant.",
     atouts: ["Bac STI2D · mention très bien", "Passionné d'informatique", "18 ans"],
-    photo: ""
+    photo: "",
+    villes: ["Caluire", "Villeurbanne", "Vaulx-en-Velin", "Rillieux", "Sathonay", "Cailloux-sur-Fontaines", "Neuville", "Albigny", "Saint-Cyr", "Lyon 4e"]
   };
   const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
   const JOURS_LONGS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
-  const VILLES = ["Caluire", "Villeurbanne", "Vaulx-en-Velin", "Rillieux", "Sathonay", "Cailloux-sur-Fontaines", "Neuville", "Albigny", "Saint-Cyr", "Lyon 4e"];
   const NB_ETAPES = 4;
   const $ = id => document.getElementById(id);
   let CONFIG = DEFAUT, etape = 0, messageModifie = false;
@@ -346,12 +382,15 @@
     $("btn-tel").textContent = "Appeler";
     $("btn-tel").setAttribute("aria-label", "Appeler le " + numeroLisible(CONFIG.numero));
     $("pied").textContent = "Ferdinand · " + numeroLisible(CONFIG.numero);
+    // Villes : modifiables dans l'admin
+    const villes = (CONFIG.villes || []).map(echapper);
+    $("villes").innerHTML = villes.map(v => `<span class="chip">${v}</span>`).join("");
+    $("communes").innerHTML = villes.map(v => `<label><input type="radio" name="commune" value="${v}"><span>${v}</span></label>`).join("")
+      + `<label><input type="radio" name="commune" value=""><span>Autre</span></label>`;
     afficherSemaine();
     majEnvoi();
   }
 
-  $("villes").innerHTML = VILLES.map(v => `<span class="chip">${v}</span>`).join("");
-  $("communes").innerHTML = VILLES.map(v => `<label><input type="radio" name="commune" value="${v}"><span>${v}</span></label>`).join("");
 
   // ---------- Message personnalisé ----------
   const choix = n => document.querySelector(`input[name="${n}"]:checked`)?.value || "";
@@ -401,9 +440,9 @@
   }
   function changerEtape(n) {
     etape = n; afficherEtape();
-    $("contact").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("corps-contact").scrollTop = 0;
   }
-  $("contact").addEventListener("change", e => {
+  $("fenetre-contact").addEventListener("change", e => {
     // une réponse modifiée relance la rédaction du message
     const et = e.target.closest(".etape");
     if (et && +et.dataset.etape < NB_ETAPES - 1) messageModifie = false;
@@ -414,9 +453,15 @@
   $("suivant").addEventListener("click", () => { if (etapePrete()) changerEtape(etape + 1); });
   $("retour").addEventListener("click", () => changerEtape(etape - 1));
 
+  // Fenêtre de contact
+  function ouvrirContact() { $("fenetre-contact").showModal(); document.body.classList.add("modal"); }
+  $("ouvrir-contact").addEventListener("click", ouvrirContact);
+  $("fermer-contact").addEventListener("click", () => $("fenetre-contact").close());
+  $("fenetre-contact").addEventListener("close", () => document.body.classList.remove("modal"));
+
   // Barre mobile : visible tant que la carte de contact n'est pas à l'écran
   // (bouton plutôt que lien #contact, qui effacerait le #k= de l'adresse)
-  $("aller-contact").addEventListener("click", () => $("contact").scrollIntoView({ behavior: "smooth", block: "start" }));
+  $("aller-contact").addEventListener("click", ouvrirContact);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => $("barre").classList.toggle("visible", !e.isIntersecting)).observe($("contact"));
   }

@@ -141,6 +141,10 @@
       <label class="ligne" for="numero">Numéro <span style="font-weight:400;color:var(--gris)">(format international, sans + ni espaces)</span></label>
       <input type="text" id="numero" inputmode="numeric">
       <p class="aide">06 12 34 56 78 s'écrit 33612345678.</p>
+      <div class="espace"></div>
+      <label class="ligne" for="villes">Villes où je me déplace <span style="font-weight:400;color:var(--gris)">(séparées par des virgules)</span></label>
+      <textarea id="villes" style="min-height:90px"></textarea>
+      <p class="aide">Affichées sur la page et proposées aux parents qui choisissent « à domicile ».</p>
     </section>
     <section class="bloc">
       <h2>Profil</h2>
@@ -258,7 +262,8 @@
   const PROFIL_DEFAUT = {
     presentation: "J'ai 18 ans, un bac STI2D mention très bien et une passion pour l'informatique. Ce que j'aime par-dessus tout, c'est aider et partager ce que je sais. Mes études m'ont permis de continuer à travailler les maths, la physique et l'anglais, et de bien maîtriser ces sujets : j'explique avec des mots simples, au rythme de votre enfant.",
     atouts: ["Bac STI2D · mention très bien", "Passionné d'informatique", "18 ans"],
-    photo: ""
+    photo: "",
+    villes: ["Caluire", "Villeurbanne", "Vaulx-en-Velin", "Rillieux", "Sathonay", "Cailloux-sur-Fontaines", "Neuville", "Albigny", "Saint-Cyr", "Lyon 4e"]
   };
   const VIDE = { numero: "", tarif: "", tarifVisio: "", nouveauxEleves: true, annonce: "", dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] }, ...PROFIL_DEFAUT };
   const CHAMPS = ["nouveauxEleves", "tarif", "tarifVisio", "annonce", "numero", "presentation", "photo"];
@@ -305,6 +310,7 @@
   $("numero").addEventListener("input", () => { config.numero = $("numero").value.replace(/\D/g, ""); majEnregistrer(); });
   $("tarif-visio").addEventListener("input", () => { config.tarifVisio = $("tarif-visio").value.trim(); majEnregistrer(); });
   $("presentation").addEventListener("input", () => { config.presentation = $("presentation").value.trim(); majEnregistrer(); });
+  $("villes").addEventListener("input", () => { config.villes = $("villes").value.split(",").map(v => v.trim()).filter(Boolean); majEnregistrer(); });
   $("atouts").addEventListener("input", () => { config.atouts = $("atouts").value.split(",").map(a => a.trim()).filter(Boolean); majEnregistrer(); });
 
   // Photo : recadrage carré (un peu vers le haut, où est le visage), 320 px, JPEG léger
@@ -332,6 +338,7 @@
     $("tarif-visio").value = config.tarifVisio ?? "";
     $("presentation").value = config.presentation ?? "";
     $("atouts").value = (config.atouts || []).join(", ");
+    $("villes").value = (config.villes || []).join(", ");
     afficherPhoto();
     $("tarif").value = config.tarif ?? "";
     $("annonce").value = config.annonce ?? "";
@@ -346,7 +353,7 @@
   function compterChangements() {
     if (!config || !base) return 0;
     let n = CHAMPS.filter(k => (config[k] ?? "") !== (base[k] ?? "")).length;
-    if ((config.atouts || []).join("|") !== (base.atouts || []).join("|")) n++;
+    for (const k of ["atouts", "villes"]) if ((config[k] || []).join("|") !== (base[k] || []).join("|")) n++;
     for (const [cle] of MOMENTS) config.dispos[cle].forEach((v, i) => { if (!!v !== !!(base.dispos[cle] || [])[i]) n++; });
     return n;
   }
