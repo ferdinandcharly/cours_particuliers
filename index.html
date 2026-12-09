@@ -387,7 +387,7 @@
 
   function composer() {
     const parent = $("prenom-parent").value.trim(), enfant = $("prenom-enfant").value.trim();
-    const classe = choix("classe"), commune = choix("commune"), autre = !!document.querySelector('input[name="commune"]:checked') && !commune;
+    const classe = choix("classe"), commune = choix("commune");
     const matieres = coches("matiere"), creneaux = coches("creneau").map(c => c.toLowerCase());
     let m = "Bonjour Ferdinand,\n\n";
     m += parent ? `Je m'appelle ${parent} et je vous contacte` : "Je vous contacte";
@@ -395,7 +395,6 @@
     // « de maths et d'anglais » : élision devant une voyelle
     if (matieres.length) m += ` Nous cherchons des cours ${liste(matieres.map(x => (/^[aeiouy]/.test(x) ? "d'" : "de ") + x))}.`;
     if (commune) m += ` Nous habitons à ${commune}.`;
-    if (autre) m += " Nous habitons à [votre commune].";
     if (creneaux.length) m += ` ${majuscule(liste(creneaux))} nous arrangerai${creneaux.length > 1 ? "ent" : "t"}.`;
     m += "\n\nPouvez-vous me dire si c'est possible ? Merci !";
     if (parent) m += "\n" + parent;
