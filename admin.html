@@ -2,9 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1F3BB3">
 <title>Réglages</title>
 <script>
   try { const t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch (e) {}
@@ -12,69 +13,91 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bleu:#1F3BB3; --bleu-btn:#1F3BB3; --vert:#1F7A4D; --vert-clair:#E3F3EA; --encre:#14182B; --gris:#5A6178; --trait:#E3E7F0; --fond:#F6F8FC; --bloc:#fff; --non:#F0F1F5; --non-txt:#8A90A3; --ok:#E3F3EA; --ok-txt:#1F5F3D; --err:#FDE7E7; --err-txt:#8A1C1C; color-scheme:light; }
-  :root[data-theme="dark"] { --bleu:#8FA6FF; --bleu-btn:#3552D4; --vert:#5FD39A; --vert-clair:#173327; --encre:#E8EBF4; --gris:#A3AAC0; --trait:#2A3147; --fond:#0E1220; --bloc:#161B2B; --non:#1D2335; --non-txt:#5E667E; --ok:#173327; --ok-txt:#8FE3B5; --err:#3A1717; --err-txt:#FFB0B0; color-scheme:dark; }
+  :root { --bleu:#1F3BB3; --bleu-btn:#1F3BB3; --vert:#1F7A4D; --vert-txt:#1F6B44; --vert-clair:#E3F3EA; --rouge:#B42318; --encre:#14182B; --gris:#5A6178; --trait:#E3E7F0; --fond:#F6F8FC; --bloc:#fff; --non:#F0F1F5; --ok:#E3F3EA; --ok-txt:#1F5F3D; --err:#FDE7E7; --err-txt:#8A1C1C; --inter-off:#C9CEDB; color-scheme:light; }
+  :root[data-theme="dark"] { --bleu:#8FA6FF; --bleu-btn:#3552D4; --vert:#5FD39A; --vert-txt:#8FE3B5; --vert-clair:#173327; --rouge:#FF9C94; --encre:#E8EBF4; --gris:#A3AAC0; --trait:#2A3147; --fond:#0E1220; --bloc:#161B2B; --non:#1D2335; --ok:#173327; --ok-txt:#8FE3B5; --err:#3A1717; --err-txt:#FFB0B0; --inter-off:#3A4258; color-scheme:dark; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--fond); color:var(--encre); line-height:1.5; }
-  main { max-width:640px; margin:0 auto; padding:28px 18px 64px; }
-  h1 { font-size:28px; margin:0 0 16px; }
-  .sous { color:var(--gris); margin:0 0 24px; }
-  .bloc { background:var(--bloc); border:1px solid var(--trait); border-radius:16px; padding:18px; margin-bottom:14px; }
-  h2 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--gris); margin:0 0 12px; }
+  main { max-width:560px; margin:0 auto; padding:20px 16px calc(170px + env(safe-area-inset-bottom)); }
+  [hidden] { display:none !important; }
+  .entete { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:40px; margin-bottom:14px; }
+  h1 { font-size:26px; font-weight:800; letter-spacing:-.01em; margin:0; }
+  .en-ligne { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--ok-txt); background:var(--ok); padding:6px 10px; border-radius:999px; }
+  .en-ligne::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--vert); }
+  .bloc { background:var(--bloc); border:1px solid var(--trait); border-radius:16px; padding:16px; margin-bottom:12px; }
+  h2 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--gris); margin:0 0 10px; font-weight:700; }
   label.ligne { display:block; font-weight:600; font-size:14px; margin-bottom:6px; }
-  input[type=text], input[type=password], textarea { width:100%; font:inherit; color:var(--encre); background:var(--fond); border:1.5px solid var(--trait); border-radius:10px; padding:10px 12px; }
+  input[type=text], input[type=password], textarea { width:100%; font:inherit; font-size:16px; color:var(--encre); background:var(--fond); border:1.5px solid var(--trait); border-radius:10px; padding:11px 12px; }
   textarea { min-height:70px; resize:vertical; }
   .aide { font-size:13px; color:var(--gris); margin:6px 0 0; }
-  .interrupteur { display:flex; align-items:center; gap:10px; font-weight:600; cursor:pointer; }
-  .interrupteur input { width:20px; height:20px; accent-color:var(--bleu-btn); }
-  table { width:100%; border-collapse:separate; border-spacing:4px; table-layout:fixed; }
-  th { font-size:13px; color:var(--gris); font-weight:600; }
-  th[scope=row] { text-align:left; width:86px; }
-  td button { width:100%; height:40px; border-radius:8px; border:1px solid var(--trait); background:var(--non); color:var(--non-txt); font:inherit; font-weight:700; cursor:pointer; }
-  td button[aria-pressed="true"] { background:var(--vert-clair); color:var(--vert); border-color:var(--vert); }
-  .actions { display:flex; flex-wrap:wrap; gap:10px; }
-  .btn { font:inherit; font-weight:700; font-size:15px; padding:12px 18px; border-radius:12px; border:1.5px solid var(--bleu-btn); background:var(--bleu-btn); color:#fff; cursor:pointer; }
-  .btn.sec { background:transparent; color:var(--bleu); }
+  .espace { height:14px; }
+
+  /* Interrupteur « nouveaux élèves » */
+  .rangee { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .rangee b { display:block; font-size:16px; }
+  .rangee span { font-size:13px; color:var(--gris); }
+  .interrupteur { flex:none; width:56px; height:34px; border-radius:999px; border:none; padding:3px; cursor:pointer; display:flex; background:var(--inter-off); transition:background .2s; }
+  .interrupteur::after { content:""; width:28px; height:28px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(20,24,43,.25); transition:transform .2s; }
+  .interrupteur[aria-checked="true"] { background:var(--vert); }
+  .interrupteur[aria-checked="true"]::after { transform:translateX(22px); }
+
+  /* Disponibilités jour par jour */
+  .jours { display:flex; flex-direction:column; gap:6px; }
+  .jour { display:flex; align-items:center; gap:6px; }
+  .jour > span { width:88px; flex:none; font-size:15px; font-weight:600; }
+  .jour button { flex:1; min-width:0; height:42px; border-radius:10px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; background:var(--non); color:var(--gris); border:1.5px solid var(--non); }
+  .jour button[aria-pressed="true"] { background:var(--vert-clair); color:var(--vert-txt); border-color:var(--vert); }
+
+  .tarif { display:flex; align-items:center; gap:8px; }
+  .tarif input { width:110px; font-size:18px; font-weight:700; }
+  .tarif span { color:var(--gris); }
+
+  .btn { font:inherit; font-weight:700; font-size:16px; min-height:52px; padding:0 18px; border-radius:14px; border:1.5px solid var(--bleu-btn); background:var(--bleu-btn); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; }
+  .btn.sec { background:transparent; color:var(--bleu); border-color:var(--bleu); }
+  .btn.danger { background:transparent; color:var(--rouge); border-color:var(--rouge); min-height:48px; font-size:15px; }
+  .pile { display:flex; flex-direction:column; gap:10px; }
   .statut { border-radius:12px; padding:12px 14px; font-size:14px; margin-top:12px; }
   .statut.ok { background:var(--ok); color:var(--ok-txt); }
   .statut.err { background:var(--err); color:var(--err-txt); }
-  .statut[hidden], .verrou[hidden], #reglages[hidden] { display:none; }
   a { color:var(--bleu); }
-  details summary { cursor:pointer; font-weight:600; }
-  ol { padding-left:20px; margin:10px 0 0; font-size:14px; }
-  .nav { position:sticky; top:0; z-index:5; display:flex; gap:6px; background:var(--fond); padding:8px 0 14px; }
-  .nav button { flex:1; font:inherit; font-weight:600; font-size:15px; padding:10px 8px; border-radius:10px; border:1.5px solid var(--trait); background:var(--bloc); color:var(--encre); cursor:pointer; }
-  .nav button[aria-current="page"] { background:var(--bleu-btn); border-color:var(--bleu-btn); color:#fff; }
-  [data-onglet][hidden] { display:none; }
+  details summary { cursor:pointer; font-weight:600; min-height:32px; }
   details + details { margin-top:10px; padding-top:10px; border-top:1px solid var(--trait); }
   details p { font-size:14px; margin:8px 0 0; color:var(--gris); }
+  ol { padding-left:20px; margin:10px 0 0; font-size:14px; }
   code { font-family:ui-monospace,Consolas,monospace; font-size:13px; background:var(--fond); padding:1px 5px; border-radius:5px; }
-  .qr { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+
+  /* QR */
+  .qr-bloc { display:flex; flex-direction:column; align-items:center; gap:12px; }
   #qr { background:#fff; padding:12px; border-radius:12px; line-height:0; }
-  .lien { font-family:ui-monospace,Consolas,monospace; font-size:13px; word-break:break-all; background:var(--fond); border-radius:8px; padding:8px 10px; margin:0 0 12px; }
+  .lien { width:100%; font-family:ui-monospace,Consolas,monospace; font-size:13px; word-break:break-all; background:var(--fond); border-radius:8px; padding:10px 12px; margin:0; text-align:center; color:var(--gris); }
+
+  /* Barres du bas : enregistrer + onglets */
+  .barre-enr { position:fixed; left:0; right:0; bottom:calc(72px + env(safe-area-inset-bottom)); background:var(--fond); border-top:1px solid var(--trait); padding:12px 16px; }
+  .barre-enr > div { max-width:560px; margin:0 auto; }
+  #enregistrer[data-etat="propre"] { background:var(--trait); border-color:var(--trait); color:var(--gris); cursor:default; }
+  .onglets { position:fixed; left:0; right:0; bottom:0; background:var(--bloc); border-top:1px solid var(--trait); padding-bottom:env(safe-area-inset-bottom); }
+  .onglets > div { max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); height:72px; }
+  .onglets button { background:none; border:none; font:inherit; font-size:12px; font-weight:600; color:var(--gris); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; }
+  .onglets button[aria-current="page"] { color:var(--bleu); font-weight:700; }
+  .toast { position:fixed; left:16px; right:16px; bottom:calc(160px + env(safe-area-inset-bottom)); max-width:528px; margin:0 auto; z-index:10; box-shadow:0 6px 20px rgba(20,24,43,.18); }
 </style>
 </head>
 <body>
 <main>
-  <h1>Réglages</h1>
-  <nav class="nav" aria-label="Sections">
-    <button type="button" data-vers="reglages" aria-current="page">Réglages</button>
-    <button type="button" data-vers="qr">QR code</button>
-    <button type="button" data-vers="aide">Aide</button>
-  </nav>
+  <div class="entete">
+    <h1 id="titre">Réglages</h1>
+    <span class="en-ligne" id="en-ligne" hidden>Page en ligne</span>
+  </div>
 
   <!-- Verrou : rien n'est visible sans un jeton GitHub du compte propriétaire -->
-  <section class="bloc verrou" id="verrou">
+  <section class="bloc" id="verrou">
     <h2>Accès réservé</h2>
     <label class="ligne" for="jeton">Jeton GitHub</label>
     <input type="password" id="jeton" autocomplete="off" placeholder="github_pat_…">
-    <div style="height:12px"></div>
+    <div class="espace"></div>
     <label class="ligne" for="code">Code d'accès du QR <span style="font-weight:400;color:var(--gris)">(seulement sur un nouvel appareil)</span></label>
     <input type="password" id="code" autocomplete="off" placeholder="10 caractères">
-    <label class="interrupteur" style="margin-top:12px;font-weight:500"><input type="checkbox" id="memoriser" checked> Rester connecté sur cet appareil</label>
-    <div class="actions" style="margin-top:14px">
-      <button class="btn" id="deverrouiller" type="button">Déverrouiller</button>
-    </div>
+    <label style="display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;cursor:pointer"><input type="checkbox" id="memoriser" checked style="width:20px;height:20px;accent-color:var(--bleu-btn)"> Rester connecté sur cet appareil</label>
+    <div style="margin-top:14px"><button class="btn" id="deverrouiller" type="button">Déverrouiller</button></div>
     <div class="statut" id="statut-verrou" role="status" hidden></div>
     <details style="margin-top:14px">
       <summary>Créer un jeton</summary>
@@ -88,114 +111,112 @@
     </details>
   </section>
 
-  <div id="reglages" data-onglet="reglages" hidden>
-  <p class="sous">Les changements apparaissent sur <a href="./">la page</a> environ 1 minute après l'enregistrement.</p>
+  <!-- Onglet Réglages -->
+  <div data-onglet="reglages" hidden>
+    <section class="bloc rangee">
+      <div><b>Nouveaux élèves</b><span id="statut-eleves">Ouvert aux demandes</span></div>
+      <button class="interrupteur" id="nouveaux" type="button" role="switch" aria-checked="true" aria-label="Je prends de nouveaux élèves"></button>
+    </section>
 
-  <section class="bloc">
-    <h2>Élèves</h2>
-    <label class="interrupteur"><input type="checkbox" id="nouveaux"> Je prends de nouveaux élèves</label>
-    <p class="aide">Décoché : la page affiche « Complet pour le moment ».</p>
-  </section>
+    <section class="bloc">
+      <h2>Disponibilités</h2>
+      <div class="jours" id="grille"></div>
+    </section>
 
-  <section class="bloc">
-    <h2>Disponibilités</h2>
-    <table id="grille" aria-label="Disponibilités, cliquer pour changer"></table>
-    <p class="aide">Cliquez sur une case pour la passer en disponible ou pas.</p>
-  </section>
-
-  <section class="bloc">
-    <h2>Infos</h2>
-    <label class="ligne" for="tarif">Tarif (€ / heure)</label>
-    <input type="text" id="tarif" inputmode="decimal">
-    <div style="height:14px"></div>
-    <label class="ligne" for="annonce">Annonce en haut de la page (vide = rien)</label>
-    <textarea id="annonce" placeholder="Ex. : Pas de cours pendant les vacances de Noël."></textarea>
-    <div style="height:14px"></div>
-    <label class="ligne" for="numero">Numéro (format international, sans + ni espaces)</label>
-    <input type="text" id="numero" inputmode="numeric">
-    <p class="aide">06 12 34 56 78 s'écrit 33612345678.</p>
-  </section>
-
-  <section class="bloc">
-    <h2>Enregistrer</h2>
-    <div class="actions">
-      <button class="btn" id="enregistrer" type="button">Enregistrer sur GitHub</button>
-    </div>
-    <div class="statut" id="statut" role="status" hidden></div>
-  </section>
-
+    <section class="bloc">
+      <h2>Infos</h2>
+      <label class="ligne" for="tarif">Tarif</label>
+      <div class="tarif"><input type="text" id="tarif" inputmode="decimal" placeholder="25"><span>€ / heure</span></div>
+      <div class="espace"></div>
+      <label class="ligne" for="annonce">Annonce en haut de la page <span style="font-weight:400;color:var(--gris)">(vide = rien)</span></label>
+      <textarea id="annonce" placeholder="Ex. : Pas de cours pendant les vacances de Noël."></textarea>
+      <div class="espace"></div>
+      <label class="ligne" for="numero">Numéro <span style="font-weight:400;color:var(--gris)">(format international, sans + ni espaces)</span></label>
+      <input type="text" id="numero" inputmode="numeric">
+      <p class="aide">06 12 34 56 78 s'écrit 33612345678.</p>
+    </section>
+    <p class="aide" style="text-align:center">Les changements apparaissent sur <a href="./">la page</a> environ 1 minute après l'enregistrement.</p>
   </div>
 
+  <!-- Onglet QR code -->
   <div data-onglet="qr" hidden>
-  <section class="bloc">
-    <h2>QR code d'accès</h2>
-    <p class="aide" style="margin:0 0 12px">Seules les personnes qui ont ce lien (QR scanné ou lien partagé par un parent) peuvent voir la page. L'adresse seule, sans le code, affiche « Page réservée ».</p>
-    <p class="lien" id="lien"></p>
-    <div class="qr">
+    <section class="bloc qr-bloc">
       <div id="qr"></div>
-      <div class="actions" style="flex-direction:column">
-        <button class="btn sec" id="copier" type="button">Copier le lien</button>
-        <button class="btn sec" id="png" type="button">Télécharger le QR</button>
-        <button class="btn sec" id="nouveau-code" type="button">Nouveau code</button>
-      </div>
-    </div>
-    <p class="aide">« Nouveau code » : tous les anciens QR et liens arrêtent de marcher, même chez ceux qui ont déjà ouvert la page. À faire si le lien circule trop. Pensez à réimprimer le QR.</p>
-    <div class="statut" id="statut-qr" role="status" hidden></div>
-  </section>
+      <p class="lien" id="lien"></p>
+      <button class="btn" id="partager-lien" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Partager le lien</button>
+      <button class="btn sec" id="png" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Télécharger pour imprimer</button>
+      <p class="aide" style="margin:0;text-align:center">Seules les personnes qui ont ce lien (QR scanné ou lien partagé par un parent) voient la page.</p>
+    </section>
+    <section class="bloc pile">
+      <b>Le lien circule trop ?</b>
+      <p class="aide" style="margin:0;font-size:14px">Un nouveau code coupe l'accès à tous les anciens QR et liens, même chez ceux qui ont déjà ouvert la page. Il faudra réimprimer.</p>
+      <button class="btn danger" id="nouveau-code" type="button">Créer un nouveau code</button>
+    </section>
   </div>
 
+  <!-- Onglet Aide : accessible sans jeton -->
   <div data-onglet="aide" hidden>
-  <section class="bloc">
-    <h2>Admin</h2>
-    <details><summary>« Jeton refusé ou expiré »</summary>
-      <p>Le jeton expire (90 jours par défaut). Créez-en un nouveau (marche à suivre dans « Créer un jeton » sur l'écran de connexion) puis collez-le. Le code d'accès ne change pas.</p></details>
-    <details><summary>« Ce jeton n'est pas celui du propriétaire »</summary>
-      <p>Le jeton a été créé depuis un autre compte GitHub. Connectez-vous sur github.com avec <b>ferdinandcharly</b> et recréez-le.</p></details>
-    <details><summary>« Impossible de lire config.json (erreur 404) »</summary>
-      <p>Le jeton n'a pas accès au dépôt. Sur GitHub, modifiez le jeton : Repository access › Only select repositories › <b>cours_particuliers</b>.</p></details>
-    <details><summary>« Échec de l'enregistrement : jeton refusé ou sans le droit d'écriture »</summary>
-      <p>Il manque la permission. Modifiez le jeton : Repository permissions › <b>Contents › Read and write</b>.</p></details>
-    <details><summary>« Échec de l'enregistrement : erreur 409 »</summary>
-      <p>Le fichier a été modifié ailleurs entre-temps (autre appareil, modification sur GitHub). Rechargez cette page et refaites le changement.</p></details>
-    <details><summary>« Code d'accès incorrect »</summary>
-      <p>Le code est la fin du lien du QR, après <code>#k=</code> (10 caractères). Sur un appareil déjà connecté, il est affiché dans l'onglet QR code. S'il est vraiment perdu, voir ci-dessous.</p></details>
-    <details><summary>J'ai perdu le code d'accès</summary>
-      <p>Les réglages chiffrés sont alors illisibles, il faut repartir de zéro : collez votre jeton sur l'écran de connexion (onglet Réglages), revenez ici puis cliquez ci-dessous. Un nouveau code est créé, les réglages sont vides, à remplir et enregistrer. Les anciens QR ne marcheront plus.</p>
-      <button class="btn sec" id="reinitialiser" type="button" style="margin-top:8px">Repartir de zéro</button></details>
-    <details><summary>Je change de téléphone ou d'ordinateur</summary>
-      <p>Ouvrez l'admin sur le nouvel appareil, collez le jeton et le code d'accès. Sur l'ancien, cliquez « Se déconnecter » en bas de cette page.</p></details>
-    <details><summary>Téléphone perdu ou jeton volé</summary>
-      <p>Sur github.com : Settings › Developer settings › Personal access tokens › Fine-grained tokens › supprimez le jeton. Il ne marche plus immédiatement. Créez-en un nouveau. Par prudence, faites aussi « Nouveau code » dans l'onglet QR code.</p></details>
-  </section>
+    <section class="bloc">
+      <h2>Admin</h2>
+      <details><summary>« Jeton refusé ou expiré »</summary>
+        <p>Le jeton expire (90 jours par défaut). Créez-en un nouveau (marche à suivre dans « Créer un jeton » sur l'écran de connexion) puis collez-le. Le code d'accès ne change pas.</p></details>
+      <details><summary>« Ce jeton n'est pas celui du propriétaire »</summary>
+        <p>Le jeton a été créé depuis un autre compte GitHub. Connectez-vous sur github.com avec <b>ferdinandcharly</b> et recréez-le.</p></details>
+      <details><summary>« Impossible de lire config.json (erreur 404) »</summary>
+        <p>Le jeton n'a pas accès au dépôt. Sur GitHub, modifiez le jeton : Repository access › Only select repositories › <b>cours_particuliers</b>.</p></details>
+      <details><summary>« Échec de l'enregistrement : jeton refusé ou sans le droit d'écriture »</summary>
+        <p>Il manque la permission. Modifiez le jeton : Repository permissions › <b>Contents › Read and write</b>.</p></details>
+      <details><summary>« Échec de l'enregistrement : erreur 409 »</summary>
+        <p>Le fichier a été modifié ailleurs entre-temps (autre appareil, modification sur GitHub). Rechargez cette page et refaites le changement.</p></details>
+      <details><summary>« Code d'accès incorrect »</summary>
+        <p>Le code est la fin du lien du QR, après <code>#k=</code> (10 caractères). Sur un appareil déjà connecté, il est visible dans l'onglet QR code. S'il est vraiment perdu, voir ci-dessous.</p></details>
+      <details><summary>J'ai perdu le code d'accès</summary>
+        <p>Les réglages chiffrés sont alors illisibles, il faut repartir de zéro : collez votre jeton sur l'écran de connexion (onglet Réglages), revenez ici puis cliquez ci-dessous. Un nouveau code est créé, les réglages sont vides, à remplir et enregistrer. Les anciens QR ne marcheront plus.</p>
+        <button class="btn sec" id="reinitialiser" type="button" style="margin-top:8px">Repartir de zéro</button></details>
+      <details><summary>Je change de téléphone ou d'ordinateur</summary>
+        <p>Ouvrez l'admin sur le nouvel appareil, collez le jeton et le code d'accès. Sur l'ancien, cliquez « Se déconnecter » en bas de cette page.</p></details>
+      <details><summary>Téléphone perdu ou jeton volé</summary>
+        <p>Sur github.com : Settings › Developer settings › Personal access tokens › Fine-grained tokens › supprimez le jeton. Il ne marche plus immédiatement. Créez-en un nouveau. Par prudence, faites aussi « Nouveau code » dans l'onglet QR code.</p></details>
+    </section>
 
-  <section class="bloc">
-    <h2>Page des parents</h2>
-    <details><summary>Mes changements n'apparaissent pas</summary>
-      <p>GitHub met en général 1 minute à publier, parfois jusqu'à 5. Rechargez la page. Pour vérifier qu'un enregistrement est bien parti : github.com › cours_particuliers › onglet <b>Actions</b> (une coche verte = publié).</p></details>
-    <details><summary>Un parent voit « Page réservée »</summary>
-      <p>Il a ouvert l'adresse sans le code (tapée à la main ou lien coupé). Renvoyez-lui le lien complet de l'onglet QR code, ou le QR.</p></details>
-    <details><summary>Un parent voit « Ce QR code n'est plus valide »</summary>
-      <p>Le code a été changé depuis son passage. Envoyez-lui le nouveau lien ou le nouveau QR.</p></details>
-    <details><summary>WhatsApp ou SMS ouvre le mauvais numéro</summary>
-      <p>Vérifiez le numéro dans Réglages › Infos : format international sans + ni espaces (06 12 34 56 78 → 33612345678).</p></details>
-    <details><summary>Je reçois trop d'appels</summary>
-      <p>Décochez « Je prends de nouveaux élèves » (la page affiche « Complet »). Si le lien circule trop : onglet QR code › Nouveau code.</p></details>
-  </section>
+    <section class="bloc">
+      <h2>Page des parents</h2>
+      <details><summary>Mes changements n'apparaissent pas</summary>
+        <p>GitHub met en général 1 minute à publier, parfois jusqu'à 5. Rechargez la page. Pour vérifier qu'un enregistrement est bien parti : github.com › cours_particuliers › onglet <b>Actions</b> (une coche verte = publié).</p></details>
+      <details><summary>Un parent voit « Page réservée »</summary>
+        <p>Il a ouvert l'adresse sans le code (tapée à la main ou lien coupé). Renvoyez-lui le lien complet de l'onglet QR code, ou le QR.</p></details>
+      <details><summary>Un parent voit « Ce QR code n'est plus valide »</summary>
+        <p>Le code a été changé depuis son passage. Envoyez-lui le nouveau lien ou le nouveau QR.</p></details>
+      <details><summary>WhatsApp ou SMS ouvre le mauvais numéro</summary>
+        <p>Vérifiez le numéro dans Réglages › Infos : format international sans + ni espaces (06 12 34 56 78 → 33612345678).</p></details>
+      <details><summary>Je reçois trop d'appels</summary>
+        <p>Désactivez « Nouveaux élèves » (la page affiche « Complet »). Si le lien circule trop : onglet QR code › Créer un nouveau code.</p></details>
+    </section>
 
-  <section class="bloc">
-    <h2>Fichiers sur l'ordinateur</h2>
-    <details><summary>Je modifie le site à la main</summary>
-      <p>Dans <code>C:\Etudes\Cours_particuliers</code>, faites toujours <code>git pull</code> avant de modifier, sinon vous écrasez les réglages enregistrés depuis l'admin. Puis <code>git add -A</code>, <code>git commit -m "…"</code>, <code>git push</code>.</p></details>
-    <details><summary>Je veux revenir à une version précédente</summary>
-      <p>github.com › cours_particuliers › config.json › <b>History</b> montre chaque enregistrement. Le plus simple reste de corriger depuis l'admin et réenregistrer.</p></details>
-  </section>
+    <section class="bloc">
+      <h2>Fichiers sur l'ordinateur</h2>
+      <details><summary>Je modifie le site à la main</summary>
+        <p>Dans <code>C:\Etudes\Cours_particuliers</code>, faites toujours <code>git pull</code> avant de modifier, sinon vous écrasez les réglages enregistrés depuis l'admin. Puis <code>git add -A</code>, <code>git commit -m "…"</code>, <code>git push</code>.</p></details>
+      <details><summary>Je veux revenir à une version précédente</summary>
+        <p>github.com › cours_particuliers › config.json › <b>History</b> montre chaque enregistrement. Le plus simple reste de corriger depuis l'admin et réenregistrer.</p></details>
+    </section>
 
-  <section class="bloc">
-    <h2>Appareil</h2>
-    <button class="btn sec" id="deconnecter" type="button">Se déconnecter de cet appareil</button>
-  </section>
+    <section class="bloc">
+      <h2>Appareil</h2>
+      <button class="btn sec" id="deconnecter" type="button">Se déconnecter de cet appareil</button>
+    </section>
   </div>
 </main>
+
+<div class="statut toast" id="toast" role="status" hidden></div>
+
+<div class="barre-enr" id="barre-enr" hidden><div><button class="btn" id="enregistrer" type="button" data-etat="propre">Tout est à jour</button></div></div>
+
+<nav class="onglets" aria-label="Sections"><div>
+  <button type="button" data-vers="reglages" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages</button>
+  <button type="button" data-vers="qr"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M14 21h3M21 18v3"/></svg>QR code</button>
+  <button type="button" data-vers="aide"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>Aide</button>
+</div></nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="chiffre.js"></script>
@@ -204,60 +225,143 @@
   const DEPOT = PROPRIETAIRE + "/cours_particuliers";
   const SITE = "https://ferdinandcharly.github.io/cours_particuliers/";
   const API = `https://api.github.com/repos/${DEPOT}/contents/config.json`;
-  const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
   const JOURS_LONGS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+  const MOMENTS = [["Matin", "Matin"], ["Après-midi", "Aprèm"], ["Soir", "Soir"]]; // [clé dans config, libellé court]
+  const TITRES = { reglages: "Réglages", qr: "QR code", aide: "Aide" };
   const VIDE = { numero: "", tarif: "", nouveauxEleves: true, annonce: "", dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] } };
   const $ = id => document.getElementById(id);
-  let config = null, sha = null, jeton = "", code = "", ouvert = false, onglet = "reglages", reinit = false;
+  const copie = o => JSON.parse(JSON.stringify(o));
+  let config = null, base = null, sha = null, jeton = "", code = "", ouvert = false, onglet = "reglages", reinit = false;
 
   const lire = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
   const ecrire = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
 
-  function statut(texte, type, id = "statut") { const s = $(id); s.textContent = texte; s.className = "statut " + type; s.hidden = false; }
+  function statut(texte, type, id) { const s = $(id); s.textContent = texte; s.className = "statut " + type; s.hidden = false; }
+  // Message flottant au-dessus des barres du bas (les succès disparaissent seuls)
+  let minuteur = null;
+  function toast(texte, type) {
+    statut(texte, type + " toast", "toast");
+    clearTimeout(minuteur);
+    minuteur = setTimeout(() => $("toast").hidden = true, type === "ok" ? 3500 : 8000);
+  }
 
   const enB64 = t => btoa(unescape(encodeURIComponent(t)));
   const deB64 = b => decodeURIComponent(escape(atob(b.replace(/\n/g, ""))));
   const entetes = () => ({ "Authorization": "Bearer " + jeton, "Accept": "application/vnd.github+json" });
 
+  // ---------- Réglages ----------
   function dessinerGrille() {
-    let h = "<thead><tr><td></td>" + JOURS.map((j, i) => `<th scope="col" title="${JOURS_LONGS[i]}">${j}</th>`).join("") + "</tr></thead><tbody>";
-    for (const [moment, jours] of Object.entries(config.dispos)) {
-      h += `<tr><th scope="row">${moment}</th>` + jours.map((v, i) =>
-        `<td><button type="button" data-m="${moment}" data-j="${i}" aria-pressed="${!!v}" aria-label="${JOURS_LONGS[i]} ${moment}">${v ? "✓" : ""}</button></td>`).join("") + "</tr>";
-    }
-    $("grille").innerHTML = h + "</tbody>";
+    $("grille").innerHTML = JOURS_LONGS.map((j, i) => `<div class="jour"><span>${j}</span>` +
+      MOMENTS.map(([cle, court]) => `<button type="button" data-m="${cle}" data-j="${i}" aria-pressed="${!!config.dispos[cle][i]}" aria-label="${j} ${cle.toLowerCase()}">${court}</button>`).join("") +
+      `</div>`).join("");
   }
   $("grille").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     const ligne = config.dispos[b.dataset.m], j = +b.dataset.j;
     ligne[j] = ligne[j] ? 0 : 1;
-    dessinerGrille();
+    b.setAttribute("aria-pressed", !!ligne[j]);
+    majEnregistrer();
   });
+  function majEleves() {
+    $("nouveaux").setAttribute("aria-checked", config.nouveauxEleves !== false);
+    $("statut-eleves").textContent = config.nouveauxEleves !== false ? "Ouvert aux demandes" : "La page affiche « Complet »";
+  }
+  $("nouveaux").addEventListener("click", () => { config.nouveauxEleves = config.nouveauxEleves === false; majEleves(); majEnregistrer(); });
+  $("tarif").addEventListener("input", () => { config.tarif = $("tarif").value.trim(); majEnregistrer(); });
+  $("annonce").addEventListener("input", () => { config.annonce = $("annonce").value.trim(); majEnregistrer(); });
+  $("numero").addEventListener("input", () => { config.numero = $("numero").value.replace(/\D/g, ""); majEnregistrer(); });
 
   function remplir() {
-    $("nouveaux").checked = config.nouveauxEleves !== false;
+    for (const [cle] of MOMENTS) config.dispos[cle] = config.dispos[cle] || [0,0,0,0,0,0,0];
     $("tarif").value = config.tarif ?? "";
     $("annonce").value = config.annonce ?? "";
     $("numero").value = config.numero ?? "";
+    majEleves();
     dessinerGrille();
     dessinerQR();
-  }
-  function recuperer() {
-    config.nouveauxEleves = $("nouveaux").checked;
-    config.tarif = $("tarif").value.trim();
-    config.annonce = $("annonce").value.trim();
-    config.numero = $("numero").value.replace(/\D/g, "");
-    return config;
+    majEnregistrer();
   }
 
+  // Nombre de changements par rapport à la dernière version enregistrée
+  function compterChangements() {
+    if (!config || !base) return 0;
+    let n = ["nouveauxEleves", "tarif", "annonce", "numero"].filter(k => (config[k] ?? "") !== (base[k] ?? "")).length;
+    for (const [cle] of MOMENTS) config.dispos[cle].forEach((v, i) => { if (!!v !== !!(base.dispos[cle] || [])[i]) n++; });
+    return n;
+  }
+  function majEnregistrer() {
+    const n = compterChangements(), b = $("enregistrer");
+    b.dataset.etat = n ? "modifie" : "propre";
+    b.textContent = n ? `Enregistrer · ${n} changement${n > 1 ? "s" : ""}` : "Tout est à jour";
+  }
+
+  async function enregistrer() {
+    try {
+      const contenu = JSON.stringify(await Chiffre.chiffrer(config, code), null, 2) + "\n";
+      const g = await fetch(API, { headers: entetes(), cache: "no-store" });
+      if (g.ok) sha = (await g.json()).sha; else if (g.status === 404) sha = null;
+      const corps = { message: "Mise à jour des réglages", content: enB64(contenu) };
+      if (sha) corps.sha = sha;
+      const r = await fetch(API, { method: "PUT", headers: entetes(), body: JSON.stringify(corps) });
+      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "jeton refusé ou sans le droit d'écriture" : "erreur " + r.status);
+      sha = (await r.json()).content.sha;
+      base = copie(config);
+      if (lire("gh_jeton")) ecrire("code_acces_admin", code);
+      majEnregistrer();
+      toast("Enregistré ✓ La page sera à jour dans environ 1 minute.", "ok");
+      return true;
+    } catch (e) {
+      toast("Échec de l'enregistrement : " + e.message + ". Voir l'onglet Aide.", "err");
+      return false;
+    }
+  }
+  $("enregistrer").addEventListener("click", async () => {
+    if (!compterChangements()) return;
+    $("enregistrer").textContent = "Enregistrement…";
+    if (!await enregistrer()) majEnregistrer();
+  });
+  addEventListener("beforeunload", e => { if (compterChangements()) e.preventDefault(); });
+
+  // ---------- QR code ----------
   const lienAcces = () => SITE + "#k=" + code;
   function dessinerQR() {
     $("lien").textContent = lienAcces();
     $("qr").innerHTML = "";
-    new QRCode($("qr"), { text: lienAcces(), width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
+    new QRCode($("qr"), { text: lienAcces(), width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
   }
+  $("partager-lien").addEventListener("click", async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: "Cours particuliers – Ferdinand", url: lienAcces() });
+      else { await navigator.clipboard.writeText(lienAcces()); toast("Lien copié.", "ok"); }
+    } catch (e) {}
+  });
+  $("png").addEventListener("click", () => {
+    const c = $("qr").querySelector("canvas"); if (!c) return;
+    const a = document.createElement("a");
+    a.href = c.toDataURL("image/png"); a.download = "qr-cours-particuliers.png"; a.click();
+  });
+  $("nouveau-code").addEventListener("click", async () => {
+    if (!confirm("Créer un nouveau code ? Tous les anciens QR et liens arrêteront de marcher.")) return;
+    const ancien = code;
+    code = Chiffre.nouveauCode();
+    if (await enregistrer()) dessinerQR(); else code = ancien;
+  });
 
-  // 1. le jeton doit appartenir au compte propriétaire  2. config.json doit se déchiffrer avec le code
+  // ---------- Onglets : l'aide est toujours visible, le reste seulement une fois déverrouillé ----------
+  function afficherOnglet() {
+    document.querySelectorAll(".onglets button").forEach(b => b.dataset.vers === onglet ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    document.querySelectorAll("[data-onglet]").forEach(el => el.hidden = el.dataset.onglet !== onglet || (!ouvert && onglet !== "aide"));
+    $("verrou").hidden = ouvert || onglet === "aide";
+    $("barre-enr").hidden = !(ouvert && onglet === "reglages");
+    $("en-ligne").hidden = !ouvert;
+    $("titre").textContent = TITRES[onglet];
+  }
+  document.querySelector(".onglets").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    onglet = b.dataset.vers; afficherOnglet(); scrollTo(0, 0);
+  });
+
+  // ---------- Déverrouillage : 1. jeton du compte propriétaire  2. config.json déchiffrable avec le code ----------
   async function deverrouiller(auto) {
     jeton = $("jeton").value.trim() || lire("gh_jeton");
     code = $("code").value.trim() || lire("code_acces_admin");
@@ -274,18 +378,21 @@
       const d = await r.json(); sha = d.sha;
       const brut = JSON.parse(deB64(d.content));
       if (reinit) {
-        config = JSON.parse(JSON.stringify(VIDE));
+        config = copie(VIDE); base = copie(VIDE);
         code = Chiffre.nouveauCode();
-        statut("Nouveau départ : nouveau code créé, réglages vides. Remplissez-les puis « Enregistrer ».", "ok");
+        base.numero = "-"; // force un premier enregistrement
+        toast("Nouveau départ : nouveau code créé, réglages vides. Remplissez-les puis enregistrez.", "ok");
       } else if (Chiffre.estChiffre(brut)) {
-        if (!code) throw new Error("Entrez le code d'accès du QR (visible dans les réglages d'un appareil déjà connecté).");
+        if (!code) throw new Error("Entrez le code d'accès du QR (visible dans l'onglet QR code d'un appareil déjà connecté).");
         try { config = await Chiffre.dechiffrer(brut, code); codeVerifie = true; }
         catch (e) { throw new Error("Code d'accès incorrect."); }
+        base = copie(config);
       } else {
         // Ancien format en clair : premier code créé, le prochain enregistrement chiffrera tout
-        config = Object.assign({}, VIDE, brut);
+        config = Object.assign(copie(VIDE), brut); base = copie(config);
         code = Chiffre.nouveauCode();
-        statut("Premier passage : un code d'accès a été créé. Cliquez sur « Enregistrer » pour chiffrer la page.", "ok");
+        base.numero = "-";
+        toast("Premier passage : un code d'accès a été créé. Enregistrez pour chiffrer la page.", "ok");
       }
     } catch (e) {
       jeton = ""; code = "";
@@ -295,62 +402,10 @@
     }
     // Un code neuf n'est mémorisé qu'au premier enregistrement réussi
     if ($("memoriser").checked) { ecrire("gh_jeton", jeton); if (codeVerifie) ecrire("code_acces_admin", code); }
-    $("jeton").value = ""; $("code").value = "";
+    $("jeton").value = ""; $("code").value = ""; $("statut-verrou").hidden = true;
     ouvert = true; afficherOnglet();
     remplir();
   }
-
-  async function enregistrer(id = "statut") {
-    statut("Enregistrement…", "ok", id);
-    try {
-      const contenu = JSON.stringify(await Chiffre.chiffrer(recuperer(), code), null, 2) + "\n";
-      const g = await fetch(API, { headers: entetes(), cache: "no-store" });
-      if (g.ok) sha = (await g.json()).sha; else if (g.status === 404) sha = null;
-      const corps = { message: "Mise à jour des réglages", content: enB64(contenu) };
-      if (sha) corps.sha = sha;
-      const r = await fetch(API, { method: "PUT", headers: entetes(), body: JSON.stringify(corps) });
-      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "jeton refusé ou sans le droit d'écriture" : "erreur " + r.status);
-      sha = (await r.json()).content.sha;
-      if (lire("gh_jeton")) ecrire("code_acces_admin", code);
-      statut("Enregistré. La page sera à jour dans environ 1 minute.", "ok", id);
-      return true;
-    } catch (e) {
-      statut("Échec de l'enregistrement : " + e.message + ".", "err", id);
-      return false;
-    }
-  }
-  $("enregistrer").addEventListener("click", () => enregistrer());
-
-  // Onglets : l'aide est toujours visible, le reste seulement une fois déverrouillé
-  function afficherOnglet() {
-    document.querySelectorAll(".nav button").forEach(b => b.dataset.vers === onglet ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-    document.querySelectorAll("[data-onglet]").forEach(el => el.hidden = el.dataset.onglet !== onglet || (!ouvert && onglet !== "aide"));
-    $("verrou").hidden = ouvert || onglet === "aide";
-  }
-  document.querySelector(".nav").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    onglet = b.dataset.vers; afficherOnglet(); scrollTo(0, 0);
-  });
-
-  $("copier").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(lienAcces()); statut("Lien copié.", "ok", "statut-qr"); }
-    catch (e) { statut("Copie impossible : sélectionnez le lien à la main.", "err", "statut-qr"); }
-  });
-  $("png").addEventListener("click", () => {
-    const c = $("qr").querySelector("canvas"); if (!c) return;
-    const a = document.createElement("a");
-    a.href = c.toDataURL("image/png"); a.download = "qr-cours-particuliers.png"; a.click();
-  });
-  $("nouveau-code").addEventListener("click", async () => {
-    if (!confirm("Créer un nouveau code ? Tous les anciens QR et liens arrêteront de marcher.")) return;
-    const ancien = code;
-    code = Chiffre.nouveauCode();
-    if (await enregistrer("statut-qr")) dessinerQR(); else code = ancien;
-  });
-  $("deconnecter").addEventListener("click", () => {
-    ecrire("gh_jeton", ""); ecrire("code_acces_admin", "");
-    location.reload();
-  });
 
   $("reinitialiser").addEventListener("click", async () => {
     if (!jeton && !$("jeton").value.trim() && !lire("gh_jeton")) { alert("Collez d'abord votre jeton sur l'écran de connexion (onglet Réglages)."); return; }
@@ -359,9 +414,14 @@
     await deverrouiller(false);
     reinit = false; afficherOnglet();
   });
-
+  $("deconnecter").addEventListener("click", () => {
+    ecrire("gh_jeton", ""); ecrire("code_acces_admin", "");
+    base = config; // pas d'alerte « changements non enregistrés »
+    location.reload();
+  });
   $("deverrouiller").addEventListener("click", () => deverrouiller(false));
   $("jeton").addEventListener("keydown", e => { if (e.key === "Enter") deverrouiller(false); });
+
   afficherOnglet();
   if (lire("gh_jeton")) deverrouiller(true);
 </script>

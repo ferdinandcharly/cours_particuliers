@@ -14,81 +14,93 @@
   try { const t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <style>
-  :root { --bleu:#1F3BB3; --bleu-btn:#1F3BB3; --bleu-clair:#E8EDFB; --vert:#1F7A4D; --vert-btn:#1F7A4D; --vert-clair:#E3F3EA; --encre:#14182B; --gris:#5A6178; --trait:#E3E7F0; --fond:#F6F8FC; --bloc:#fff; --non:#F0F1F5; --non-txt:#8A90A3; --alerte:#FFF4D6; --alerte-txt:#6B4E00; color-scheme:light; }
-  :root[data-theme="dark"] { --bleu:#8FA6FF; --bleu-btn:#3552D4; --bleu-clair:#1E2748; --vert:#5FD39A; --vert-btn:#1F7A4D; --vert-clair:#173327; --encre:#E8EBF4; --gris:#A3AAC0; --trait:#2A3147; --fond:#0E1220; --bloc:#161B2B; --non:#1D2335; --non-txt:#5E667E; --alerte:#3A2F10; --alerte-txt:#FFD979; color-scheme:dark; }
+  :root { --bleu:#1F3BB3; --bleu-btn:#1F3BB3; --bleu-clair:#E8EDFB; --vert:#1F7A4D; --vert-btn:#1F7A4D; --vert-clair:#E3F3EA; --encre:#14182B; --gris:#5A6178; --trait:#E3E7F0; --fond:#F6F8FC; --bloc:#fff; --non:#ECEEF3; --alerte:#FFF4D6; --alerte-txt:#6B4E00; color-scheme:light; }
+  :root[data-theme="dark"] { --bleu:#8FA6FF; --bleu-btn:#3552D4; --bleu-clair:#1E2748; --vert:#5FD39A; --vert-btn:#1F7A4D; --vert-clair:#173327; --encre:#E8EBF4; --gris:#A3AAC0; --trait:#2A3147; --fond:#0E1220; --bloc:#161B2B; --non:#1D2335; --alerte:#3A2F10; --alerte-txt:#FFD979; color-scheme:dark; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--encre); background:var(--fond); line-height:1.55; -webkit-font-smoothing:antialiased; }
-  main { max-width:600px; margin:0 auto; padding:0 18px 56px; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--encre); background:var(--fond); line-height:1.5; -webkit-font-smoothing:antialiased; }
+  main { max-width:560px; margin:0 auto; padding:20px 18px 40px; }
+  [hidden] { display:none !important; }
 
-  header { padding:36px 0 24px; }
-  .profil { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
-  .avatar { width:48px; height:48px; border-radius:50%; background:var(--bleu-btn); color:#fff; display:grid; place-items:center; font-weight:800; font-size:20px; }
-  .profil b { display:block; font-size:17px; }
-  .profil span { color:var(--gris); font-size:14px; }
-  h1 { font-size:clamp(30px,8vw,40px); line-height:1.08; letter-spacing:-.02em; margin:0 0 12px; }
-  .intro { font-size:17px; color:var(--gris); margin:0; }
-
-  .carte-bloc { background:var(--bloc); border:1px solid var(--trait); border-radius:18px; padding:20px; margin-bottom:14px; }
-  h2 { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gris); margin:0 0 12px; }
-  .carte-bloc p { margin:0; font-size:16px; }
-
-  /* Formulaire de contact */
-  .contact { border:2px solid var(--bleu); }
-  .contact h2 { color:var(--bleu); }
-  .champ { margin-bottom:14px; }
-  .champ > span { display:block; font-size:14px; font-weight:600; margin-bottom:6px; }
-  .options { display:flex; flex-wrap:wrap; gap:8px; }
-  .options label { position:relative; }
-  .options input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
-  .options label span { display:inline-block; padding:9px 14px; border-radius:999px; border:1.5px solid var(--trait); background:var(--bloc); color:var(--encre); font-size:15px; font-weight:500; cursor:pointer; }
-  .options input:checked + span { background:var(--bleu-btn); border-color:var(--bleu-btn); color:#fff; }
-  .options input:focus-visible + span { outline:3px solid #9DB3F0; outline-offset:2px; }
-  .apercu { background:var(--fond); border-radius:12px; padding:12px 14px; font-size:14px; color:var(--gris); margin:4px 0 14px; }
-  .boutons { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .btn { display:block; text-align:center; text-decoration:none; font-weight:700; font-size:16px; padding:14px 10px; border-radius:12px; }
-  .btn-wa { background:var(--vert-btn); color:#fff; }
-  .btn-sms { background:var(--bleu-btn); color:#fff; }
-  .btn-tel { grid-column:1 / -1; background:transparent; color:var(--bleu); border:1.5px solid var(--bleu); }
-
-  .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { background:var(--bleu-clair); color:var(--bleu); font-weight:600; padding:6px 14px; border-radius:999px; font-size:15px; }
-
-  /* Tableau des disponibilités */
-  table.dispos { width:100%; border-collapse:separate; border-spacing:4px; table-layout:fixed; }
-  .dispos th { font-size:13px; font-weight:600; color:var(--gris); padding:2px 0; }
-  .dispos th[scope=row] { text-align:left; width:86px; font-size:13px; }
-  .dispos td { height:34px; border-radius:8px; text-align:center; font-size:13px; font-weight:700; }
-  .dispos td.oui { background:var(--vert-clair); color:var(--vert); }
-  .dispos td.non { background:var(--non); color:var(--non-txt); }
-  .legende { display:flex; gap:16px; font-size:13px; color:var(--gris); margin-top:10px; }
-  .legende i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:6px; }
-
-  .etapes { margin:0; padding:0; list-style:none; counter-reset:e; }
-  .etapes li { counter-increment:e; display:flex; gap:12px; font-size:16px; padding:6px 0; }
-  .etapes li::before { content:counter(e); flex:0 0 26px; height:26px; border-radius:50%; background:var(--bleu-clair); color:var(--bleu); font-weight:700; font-size:14px; display:grid; place-items:center; }
-
-  .tarif { font-size:32px; font-weight:800; }
-  .tarif small { font-size:16px; font-weight:500; color:var(--gris); }
-  .zone-carte { margin-top:14px; }
-  .profil { justify-content:space-between; }
-  .profil > div:first-child { display:flex; align-items:center; gap:12px; }
-  .theme { width:44px; height:44px; border-radius:50%; border:1px solid var(--trait); background:var(--bloc); color:var(--encre); display:grid; place-items:center; cursor:pointer; }
-  .annonce { background:var(--alerte); color:var(--alerte-txt); border-radius:14px; padding:12px 16px; font-size:15px; font-weight:500; margin-bottom:14px; }
-  .annonce[hidden] { display:none; }
-  .zone-carte rect { fill:var(--fond); }
-  .zone-carte g { fill:var(--encre); stroke:var(--fond); }
-  .zone-carte text[font-style] { fill:var(--bleu); }
-  .zone-carte path { stroke:color-mix(in srgb, var(--bleu) 45%, transparent); }
+  /* Écran verrouillé */
   .verrou { min-height:80vh; display:grid; place-content:center; text-align:center; gap:14px; }
   .verrou .avatar { margin:0 auto; }
   .verrou p { color:var(--gris); margin:0; max-width:340px; }
-  .verrou[hidden], #contenu[hidden] { display:none; }
-  body.verrouille .barre { display:none !important; }
-  footer { text-align:center; color:var(--gris); font-size:14px; margin-top:28px; }
+
+  /* En-tête */
+  .profil { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+  .profil > div { display:flex; align-items:center; gap:12px; }
+  .avatar { width:48px; height:48px; border-radius:50%; background:var(--bleu-btn); color:#fff; display:grid; place-items:center; font-weight:800; font-size:20px; flex:none; }
+  .profil b { display:block; font-size:17px; }
+  .profil span { color:var(--gris); font-size:14px; }
+  .theme { width:44px; height:44px; border-radius:50%; border:1px solid var(--trait); background:var(--bloc); color:var(--encre); display:grid; place-items:center; cursor:pointer; flex:none; }
+  h1 { font-size:clamp(28px,7.5vw,36px); line-height:1.12; letter-spacing:-.02em; margin:0 0 8px; }
+  .intro { font-size:17px; color:var(--gris); margin:0 0 18px; }
+  .annonce { background:var(--alerte); color:var(--alerte-txt); border-radius:14px; padding:12px 16px; font-size:15px; font-weight:500; margin-bottom:12px; }
+
+  /* Cartes */
+  .carte { background:var(--bloc); border:1px solid var(--trait); border-radius:18px; padding:16px; margin-bottom:12px; }
+  h2 { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gris); margin:0 0 12px; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+  .duo .carte { margin:0; }
+
+  /* Contact en étapes */
+  .contact { border:2px solid var(--bleu); scroll-margin-top:12px; }
+  .contact h2 { color:var(--bleu); }
+  .progression { display:flex; align-items:center; gap:10px; margin:-2px 0 16px; }
+  .progression .piste { flex:1; height:6px; border-radius:999px; background:var(--trait); overflow:hidden; }
+  .progression .piste i { display:block; height:100%; background:var(--bleu-btn); border-radius:999px; transition:width .25s; }
+  .progression span { font-size:13px; font-weight:600; color:var(--gris); white-space:nowrap; }
+  .question { font-size:19px; font-weight:700; margin:0 0 10px; }
+  .question small { font-size:14px; font-weight:500; color:var(--gris); }
+  .bloc-q + .bloc-q { margin-top:18px; }
+  .options { display:flex; flex-wrap:wrap; gap:8px; }
+  .options.grille4 { display:grid; grid-template-columns:repeat(4,1fr); }
+  .options label { position:relative; }
+  .options input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .options label span { display:flex; align-items:center; justify-content:center; min-height:44px; padding:8px 14px; border-radius:12px; border:1.5px solid var(--trait); background:var(--bloc); color:var(--encre); font-size:15px; font-weight:600; cursor:pointer; text-align:center; }
+  .options.grille4 label span { min-height:56px; font-size:20px; font-weight:800; }
+  .options input:checked + span { background:var(--bleu-btn); border-color:var(--bleu-btn); color:#fff; }
+  .options input:focus-visible + span { outline:3px solid #9DB3F0; outline-offset:2px; }
+  .champ-texte { width:100%; font:inherit; font-size:16px; color:var(--encre); background:var(--fond); border:1.5px solid var(--trait); border-radius:12px; padding:12px 14px; }
+  textarea.champ-texte { min-height:170px; resize:vertical; line-height:1.5; }
+  .nav-etapes { display:flex; gap:10px; margin-top:18px; }
+  .nav-etapes button { font:inherit; font-weight:700; font-size:16px; min-height:52px; border-radius:14px; cursor:pointer; }
+  .retour { flex:none; padding:0 18px; background:transparent; color:var(--bleu); border:1.5px solid var(--trait); }
+  .suivant { flex:1; border:none; background:var(--bleu-btn); color:#fff; }
+  .suivant:disabled { background:var(--trait); color:var(--gris); cursor:not-allowed; }
+  .aide-txt { font-size:14px; color:var(--gris); margin:8px 0 0; }
+  .envoi { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; text-decoration:none; font:inherit; font-weight:700; font-size:16px; min-height:52px; padding:10px; border-radius:14px; cursor:pointer; border:none; }
+  .btn-wa { grid-column:1 / -1; background:var(--vert-btn); color:#fff; min-height:56px; font-size:17px; }
+  .btn-sms { background:var(--bleu-btn); color:#fff; }
+  .btn-tel, .btn-sec { background:transparent; color:var(--bleu); border:1.5px solid var(--bleu); }
+  .btn-copier { grid-column:1 / -1; background:transparent; color:var(--bleu); min-height:44px; font-size:15px; }
+
+  /* Créneaux en mini-colonnes */
+  .semaine { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .semaine div { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .semaine b { font-size:13px; color:var(--gris); }
+  .semaine i { display:block; width:100%; height:22px; border-radius:6px; background:var(--non); }
+  .semaine i.oui { background:var(--vert); }
+  .legende { display:flex; flex-wrap:wrap; column-gap:14px; font-size:13px; color:var(--gris); margin-top:10px; }
+
+  .gros { font-size:24px; font-weight:800; display:block; }
+  .petit { font-size:14px; color:var(--gris); }
+  .moyen { font-size:17px; font-weight:700; line-height:1.3; display:block; }
+
+  .etapes { margin:0; padding:0; list-style:none; counter-reset:e; }
+  .etapes li { counter-increment:e; display:flex; gap:12px; font-size:15px; padding:5px 0; }
+  .etapes li::before { content:counter(e); flex:0 0 28px; height:28px; border-radius:50%; background:var(--bleu-clair); color:var(--bleu); font-weight:700; font-size:14px; display:grid; place-items:center; }
+
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:var(--bleu-clair); color:var(--bleu); font-weight:600; padding:7px 12px; border-radius:999px; font-size:14px; }
+
+  .partager { width:100%; margin-top:4px; }
+  footer { text-align:center; color:var(--gris); font-size:14px; margin-top:16px; }
 
   .barre { position:fixed; left:0; right:0; bottom:0; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--fond) 94%, transparent); backdrop-filter:blur(8px); border-top:1px solid var(--trait); display:none; }
-  .barre a { max-width:600px; margin:0 auto; }
-  @media (max-width:700px) { .barre { display:block; } main { padding-bottom:100px; } }
+  .barre button { max-width:560px; margin:0 auto; background:var(--bleu-btn); color:#fff; }
+  @media (max-width:700px) { body:not(.verrouille) .barre.visible { display:block; } main { padding-bottom:100px; } }
 </style>
 </head>
 <body class="verrouille">
@@ -100,82 +112,142 @@
   </section>
 
   <div id="contenu" hidden>
-  <header>
-    <div class="profil">
-      <div><div class="avatar" aria-hidden="true">F</div><div><b>Ferdinand</b><span>Cours particuliers · collège</span></div></div>
-      <button class="theme" id="theme" type="button" aria-label="Changer de thème (clair ou sombre)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    </div>
-    <h1>Besoin d'aide pour réviser ?</h1>
-    <p class="intro">Je donne des cours aux collégiens, de la 6e à la 3e, en maths, physique-chimie et anglais. À domicile au nord de Lyon ou en visio.</p>
-  </header>
-
-  <div class="annonce" id="annonce" hidden></div>
-
-  <section class="carte-bloc contact" id="contact">
-    <h2>Me contacter</h2>
-    <div class="champ">
-      <span>Classe de votre enfant</span>
-      <div class="options" role="radiogroup">
-        <label><input type="radio" name="classe" value="6e"><span>6e</span></label>
-        <label><input type="radio" name="classe" value="5e"><span>5e</span></label>
-        <label><input type="radio" name="classe" value="4e"><span>4e</span></label>
-        <label><input type="radio" name="classe" value="3e"><span>3e</span></label>
+    <header>
+      <div class="profil">
+        <div><div class="avatar" aria-hidden="true">F</div><div><b>Ferdinand</b><span>Cours particuliers · collège</span></div></div>
+        <button class="theme" id="theme" type="button" aria-label="Changer de thème (clair ou sombre)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
-    </div>
-    <div class="champ">
-      <span>Matière(s)</span>
-      <div class="options">
-        <label><input type="checkbox" name="matiere" value="maths"><span>Maths</span></label>
-        <label><input type="checkbox" name="matiere" value="physique-chimie"><span>Physique-chimie</span></label>
-        <label><input type="checkbox" name="matiere" value="anglais"><span>Anglais</span></label>
+      <h1>Maths, physique-chimie et anglais, de la 6e à la 3e.</h1>
+      <p class="intro">À domicile au nord de Lyon ou en visio.</p>
+    </header>
+
+    <div class="annonce" id="annonce" hidden></div>
+
+    <!-- Contact en 4 étapes : les réponses construisent un message personnalisé -->
+    <section class="carte contact" id="contact">
+      <h2>Me contacter</h2>
+      <div class="progression"><div class="piste"><i id="piste"></i></div><span id="etape-txt">Étape 1 sur 4</span></div>
+
+      <div class="etape" data-etape="0">
+        <div class="bloc-q">
+          <p class="question">Votre enfant est en…</p>
+          <div class="options grille4" role="radiogroup" aria-label="Classe">
+            <label><input type="radio" name="classe" value="6e"><span>6e</span></label>
+            <label><input type="radio" name="classe" value="5e"><span>5e</span></label>
+            <label><input type="radio" name="classe" value="4e"><span>4e</span></label>
+            <label><input type="radio" name="classe" value="3e"><span>3e</span></label>
+          </div>
+        </div>
+        <div class="bloc-q">
+          <label class="question" for="prenom-enfant">Son prénom <small>(facultatif)</small></label>
+          <input class="champ-texte" id="prenom-enfant" type="text" autocomplete="off" placeholder="Ex. : Léo">
+        </div>
       </div>
-    </div>
-    <div class="champ">
-      <span>Lieu</span>
-      <div class="options" role="radiogroup">
-        <label><input type="radio" name="lieu" value="à domicile"><span>À domicile</span></label>
-        <label><input type="radio" name="lieu" value="en visio"><span>En visio</span></label>
+
+      <div class="etape" data-etape="1" hidden>
+        <div class="bloc-q">
+          <p class="question">Quelle(s) matière(s) ?</p>
+          <div class="options" aria-label="Matières">
+            <label><input type="checkbox" name="matiere" value="maths"><span>Maths</span></label>
+            <label><input type="checkbox" name="matiere" value="physique-chimie"><span>Physique-chimie</span></label>
+            <label><input type="checkbox" name="matiere" value="anglais"><span>Anglais</span></label>
+          </div>
+        </div>
+        <div class="bloc-q">
+          <p class="question">Plutôt pour… <small>(facultatif)</small></p>
+          <div class="options" role="radiogroup" aria-label="Besoin">
+            <label><input type="radio" name="besoin" value="pour reprendre les bases"><span>Reprendre les bases</span></label>
+            <label><input type="radio" name="besoin" value="pour un suivi régulier"><span>Un suivi régulier</span></label>
+            <label><input type="radio" name="besoin" value="pour préparer les contrôles"><span>Préparer les contrôles</span></label>
+            <label><input type="radio" name="besoin" value="pour préparer le brevet"><span>Préparer le brevet</span></label>
+            <label><input type="radio" name="besoin" value="pour aller plus loin"><span>Aller plus loin</span></label>
+          </div>
+        </div>
       </div>
+
+      <div class="etape" data-etape="2" hidden>
+        <div class="bloc-q">
+          <p class="question">Où ?</p>
+          <div class="options" role="radiogroup" aria-label="Lieu">
+            <label><input type="radio" name="lieu" value="domicile"><span>À domicile</span></label>
+            <label><input type="radio" name="lieu" value="visio"><span>En visio</span></label>
+          </div>
+        </div>
+        <div class="bloc-q" id="bloc-commune" hidden>
+          <p class="question">Votre commune <small>(facultatif)</small></p>
+          <div class="options" role="radiogroup" aria-label="Commune" id="communes"></div>
+        </div>
+        <div class="bloc-q">
+          <p class="question">Les créneaux qui vous arrangent <small>(facultatif)</small></p>
+          <div class="options" aria-label="Créneaux" id="creneaux"></div>
+        </div>
+      </div>
+
+      <div class="etape" data-etape="3" hidden>
+        <div class="bloc-q">
+          <label class="question" for="prenom-parent">Votre prénom <small>(facultatif)</small></label>
+          <input class="champ-texte" id="prenom-parent" type="text" autocomplete="given-name" placeholder="Ex. : Claire">
+        </div>
+        <div class="bloc-q">
+          <label class="question" for="message">Votre message</label>
+          <textarea class="champ-texte" id="message"></textarea>
+          <p class="aide-txt">Vous pouvez le modifier avant de l'envoyer.</p>
+        </div>
+        <div class="bloc-q">
+          <p class="question">Envoyer par…</p>
+          <div class="envoi">
+            <a class="btn btn-wa" id="btn-wa" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+            <a class="btn btn-sms" id="btn-sms" href="#">SMS</a>
+            <a class="btn btn-tel" id="btn-tel" href="#">Appeler</a>
+            <button class="btn btn-copier" id="btn-copier" type="button">Copier le message</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-etapes">
+        <button class="retour" id="retour" type="button" hidden>Retour</button>
+        <button class="suivant" id="suivant" type="button" disabled>Suivant</button>
+      </div>
+    </section>
+
+    <section class="carte">
+      <h2>Mes créneaux</h2>
+      <div class="semaine" id="semaine" role="img"></div>
+      <div class="legende"><span>De haut en bas : matin, après-midi, soir</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--vert);vertical-align:-1px;margin-right:5px"></i>disponible</span></div>
+    </section>
+
+    <div class="duo">
+      <section class="carte">
+        <h2>Tarif</h2>
+        <span class="gros"><span id="tarif">–</span> €</span>
+        <span class="petit">par heure</span>
+      </section>
+      <section class="carte">
+        <h2>Lieu</h2>
+        <span class="moyen">À domicile ou en visio</span>
+      </section>
     </div>
-    <div class="apercu" id="apercu" aria-live="polite"></div>
-    <div class="boutons">
-      <a class="btn btn-wa" id="btn-wa" href="#">WhatsApp</a>
-      <a class="btn btn-sms" id="btn-sms" href="#">SMS</a>
-      <a class="btn btn-tel" id="btn-tel" href="#">Appeler</a>
-    </div>
-  </section>
 
-  <section class="carte-bloc">
-    <h2>Disponibilités</h2>
-    <table class="dispos" id="dispos" aria-label="Disponibilités de la semaine"></table>
-    <div class="legende"><span><i style="background:var(--vert-clair);border:1px solid var(--vert)"></i>Disponible</span><span><i style="background:var(--non)"></i>Pas disponible</span></div>
-  </section>
+    <section class="carte">
+      <h2>Comment ça se passe</h2>
+      <ol class="etapes">
+        <li>On échange pour voir où en est votre enfant et ce qui bloque.</li>
+        <li>On cale un créneau régulier, à domicile ou en visio.</li>
+        <li>On reprend les bases et on prépare les contrôles et le brevet.</li>
+      </ol>
+    </section>
 
-  <section class="carte-bloc">
-    <h2>Comment ça se passe</h2>
-    <ol class="etapes">
-      <li>On échange pour voir où en est votre enfant et ce qui bloque.</li>
-      <li>On cale un créneau régulier, à domicile ou en visio.</li>
-      <li>On reprend les bases et on prépare les contrôles et le brevet.</li>
-    </ol>
-  </section>
+    <section class="carte">
+      <h2>Je me déplace à</h2>
+      <div class="chips" id="villes"></div>
+      <p class="petit" style="margin:10px 0 0">Ailleurs, en visio.</p>
+    </section>
 
-  <section class="carte-bloc">
-    <h2>Tarif</h2>
-    <div class="tarif"><span id="tarif">–</span> € <small>/ heure</small></div>
-  </section>
-
-  <section class="carte-bloc">
-    <h2>Zone</h2>
-    <p>À domicile au nord de Lyon : Caluire, Villeurbanne, Vaulx-en-Velin, Rillieux, Sathonay, Cailloux-sur-Fontaines, Neuville, Albigny, Saint-Cyr, Lyon 4e. Ailleurs, en visio.</p>
-    <div class="zone-carte"><svg viewBox="0 0 400 420" width="100%" role="img" aria-label="Carte de la zone de déplacement au nord de Lyon"><rect x="1" y="1" width="398" height="418" rx="14" fill="#F6F8FC" stroke="#1F3BB3" stroke-width="2" stroke-dasharray="8 6"></rect><path d="M85 0C88 60 85 120 95 160S135 200 125 240S95 300 70 340S30 360 0 365" fill="none" stroke="#A9C4EE" stroke-width="9" stroke-linecap="round"></path><path d="M400 280C340 285 300 300 240 320S170 350 145 380S140 410 140 420" fill="none" stroke="#A9C4EE" stroke-width="9" stroke-linecap="round"></path><g font-family="Inter, sans-serif" font-size="14" fill="#14182B" stroke="#F6F8FC" stroke-width="4" paint-order="stroke"><text x="104" y="118" font-style="italic" fill="#3F6FC2" transform="rotate(80 104 118)">Saône</text><text x="282" y="290" font-style="italic" fill="#3F6FC2" transform="rotate(-12 282 290)">Rhône</text><circle cx="100" cy="22" r="4"></circle><text x="108" y="26">Neuville-sur-Saône</text><circle cx="60" cy="55" r="4"></circle><text x="38" y="72">Albigny</text><circle cx="178" cy="105" r="4"></circle><text x="186" y="109">Cailloux-sur-Fontaines</text><circle cx="188" cy="210" r="4"></circle><text x="196" y="214">Sathonay-Camp</text><circle cx="330" cy="190" r="4"></circle><text x="330" y="178" text-anchor="middle">Rillieux-la-Pape</text><circle cx="30" cy="245" r="4"></circle><text x="38" y="249">Saint-Cyr-au-Mont-d'Or</text><circle cx="58" cy="385" r="4"></circle><text x="66" y="389">Lyon 4e</text><circle cx="315" cy="370" r="4"></circle><text x="315" y="392" text-anchor="middle">Vaulx-en-Velin</text><circle cx="215" cy="405" r="4"></circle><text x="223" y="409">Villeurbanne</text><text x="136" y="302" font-weight="700" font-size="16">Caluire-et-Cuire</text></g><circle cx="122" cy="306" r="8" fill="#1F3BB3" stroke="#fff" stroke-width="3"></circle></svg></div>
-  </section>
-
-  <button class="btn btn-tel" id="partager" type="button" style="width:100%;font:inherit;font-weight:700;cursor:pointer;margin-top:6px">Partager la page</button>
-  <footer id="pied">Ferdinand</footer>
+    <button class="btn btn-sec partager" id="partager" type="button">Partager la page</button>
+    <footer id="pied">Ferdinand</footer>
   </div>
 </main>
-<div class="barre"><a class="btn btn-wa" id="btn-barre" href="#">Me contacter sur WhatsApp</a></div>
+<div class="barre" id="barre"><button class="btn" id="aller-contact" type="button" style="width:100%">Me contacter</button></div>
 
 <script src="chiffre.js"></script>
 <script>
@@ -190,73 +262,139 @@
   };
   const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
   const JOURS_LONGS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
-  let CONFIG = DEFAUT;
+  const VILLES = ["Caluire", "Villeurbanne", "Vaulx-en-Velin", "Rillieux", "Sathonay", "Cailloux-sur-Fontaines", "Neuville", "Albigny", "Saint-Cyr", "Lyon 4e"];
+  const NB_ETAPES = 4;
+  const $ = id => document.getElementById(id);
+  let CONFIG = DEFAUT, etape = 0, messageModifie = false;
 
   const lire = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
   const ecrire = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+  const echapper = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // Thème
-  document.getElementById("theme").addEventListener("click", () => {
+  $("theme").addEventListener("click", () => {
     const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = t;
     try { localStorage.setItem("theme", t); } catch (e) {}
   });
 
-  function afficherDispos(dispos) {
-    let h = "<thead><tr><td></td>" + JOURS.map((j, i) => `<th scope="col" title="${JOURS_LONGS[i]}">${j}</th>`).join("") + "</tr></thead><tbody>";
-    for (const [moment, jours] of Object.entries(dispos)) {
-      h += `<tr><th scope="row">${moment}</th>` + jours.map((v, i) =>
-        `<td class="${v ? "oui" : "non"}" aria-label="${JOURS_LONGS[i]} ${moment} : ${v ? "disponible" : "pas disponible"}">${v ? "✓" : ""}</td>`).join("") + "</tr>";
-    }
-    document.getElementById("dispos").innerHTML = h + "</tbody>";
+  // ---------- Affichage des réglages ----------
+  function creneauxDispo() {
+    const l = [];
+    JOURS_LONGS.forEach((j, i) => Object.entries(CONFIG.dispos).forEach(([m, jours]) => { if (jours[i]) l.push(j + " " + m.toLowerCase()); }));
+    return l;
   }
-
-  function liste(mots) {
-    return mots.length < 2 ? mots.join("") : mots.slice(0, -1).join(", ") + " et " + mots[mots.length - 1];
+  function afficherSemaine() {
+    const moments = Object.values(CONFIG.dispos);
+    $("semaine").innerHTML = JOURS.map((j, i) => `<div><b>${j}</b>${moments.map(m => `<i class="${m[i] ? "oui" : ""}"></i>`).join("")}</div>`).join("");
+    const l = creneauxDispo();
+    $("semaine").setAttribute("aria-label", l.length ? "Disponible : " + l.join(", ") : "Aucun créneau pour le moment");
+    $("creneaux").innerHTML = l.length
+      ? l.map(c => `<label><input type="checkbox" name="creneau" value="${echapper(c)}"><span>${echapper(c)}</span></label>`).join("")
+      : `<p class="aide-txt" style="margin:0">Pas de créneau libre affiché pour le moment : précisez vos disponibilités dans le message.</p>`;
   }
-  function message() {
-    const classe = document.querySelector('input[name="classe"]:checked')?.value;
-    const lieu = document.querySelector('input[name="lieu"]:checked')?.value;
-    const matieres = [...document.querySelectorAll('input[name="matiere"]:checked')].map(e => e.value);
-    let m = "Bonjour Ferdinand, je souhaite des cours particuliers";
-    if (matieres.length) m += " de " + liste(matieres);
-    if (classe) m += " pour mon enfant en " + classe;
-    if (lieu) m += ", " + lieu;
-    return m + ". Pouvez-vous me recontacter ?";
-  }
-  function maj() {
-    const m = message(), e = encodeURIComponent(m), n = CONFIG.numero;
-    document.getElementById("apercu").textContent = "Message : « " + m + " »";
-    document.getElementById("btn-wa").href = `https://wa.me/${n}?text=${e}`;
-    document.getElementById("btn-barre").href = `https://wa.me/${n}?text=${e}`;
-    document.getElementById("btn-sms").href = `sms:+${n}?&body=${e}`;
-  }
-
-  // 33612345678 → 06 12 34 56 78
   const numeroLisible = n => n.startsWith("33") ? ("0" + n.slice(2)).replace(/(\d{2})(?=\d)/g, "$1 ") : "+" + n;
 
   function appliquer(c) {
     CONFIG = Object.assign({}, DEFAUT, c);
-    document.getElementById("tarif").textContent = CONFIG.tarif || "–";
-    const a = document.getElementById("annonce");
+    $("tarif").textContent = CONFIG.tarif || "–";
     const texte = CONFIG.nouveauxEleves ? CONFIG.annonce
       : "Complet pour le moment. Vous pouvez quand même m'écrire pour être prévenu dès qu'une place se libère." + (CONFIG.annonce ? " " + CONFIG.annonce : "");
-    a.textContent = texte; a.hidden = !texte;
-    const lisible = numeroLisible(CONFIG.numero);
-    document.getElementById("btn-tel").href = "tel:+" + CONFIG.numero;
-    document.getElementById("btn-tel").textContent = "Appeler · " + lisible;
-    document.getElementById("pied").textContent = "Ferdinand · " + lisible;
-    afficherDispos(CONFIG.dispos);
-    maj();
+    $("annonce").textContent = texte; $("annonce").hidden = !texte;
+    $("btn-tel").href = "tel:+" + CONFIG.numero;
+    $("btn-tel").textContent = "Appeler";
+    $("btn-tel").setAttribute("aria-label", "Appeler le " + numeroLisible(CONFIG.numero));
+    $("pied").textContent = "Ferdinand · " + numeroLisible(CONFIG.numero);
+    afficherSemaine();
+    majEnvoi();
   }
 
+  $("villes").innerHTML = VILLES.map(v => `<span class="chip">${v}</span>`).join("");
+  $("communes").innerHTML = VILLES.map(v => `<label><input type="radio" name="commune" value="${v}"><span>${v}</span></label>`).join("");
+
+  // ---------- Message personnalisé ----------
+  const choix = n => document.querySelector(`input[name="${n}"]:checked`)?.value || "";
+  const coches = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(e => e.value);
+  const liste = mots => mots.length < 2 ? mots.join("") : mots.slice(0, -1).join(", ") + " et " + mots[mots.length - 1];
+  const majuscule = t => t.charAt(0).toUpperCase() + t.slice(1);
+
+  function composer() {
+    const parent = $("prenom-parent").value.trim(), enfant = $("prenom-enfant").value.trim();
+    const classe = choix("classe"), besoin = choix("besoin"), lieu = choix("lieu"), commune = choix("commune");
+    const matieres = coches("matiere"), creneaux = coches("creneau").map(c => c.toLowerCase());
+    let m = "Bonjour Ferdinand,\n\n";
+    m += parent ? `Je m'appelle ${parent} et je vous contacte` : "Je vous contacte";
+    m += enfant ? ` pour ${enfant}, en ${classe}.` : ` pour mon enfant, en ${classe}.`;
+    // « de maths et d'anglais » : élision devant une voyelle
+    if (matieres.length) m += ` Nous cherchons des cours ${liste(matieres.map(x => (/^[aeiouy]/.test(x) ? "d'" : "de ") + x))}${besoin ? " " + besoin : ""}.`;
+    if (lieu === "domicile") m += ` Nous préférerions des cours à domicile${commune ? ", à " + commune : ""}.`;
+    if (lieu === "visio") m += " Des cours en visio nous conviendraient bien.";
+    if (creneaux.length) m += ` ${majuscule(liste(creneaux))} nous arrangerai${creneaux.length > 1 ? "ent" : "t"}.`;
+    m += "\n\nPouvez-vous me dire si c'est possible ? Merci !";
+    if (parent) m += "\n" + parent;
+    return m;
+  }
+  function majEnvoi() {
+    const e = encodeURIComponent($("message").value), n = CONFIG.numero;
+    $("btn-wa").href = `https://wa.me/${n}?text=${e}`;
+    $("btn-sms").href = `sms:+${n}?&body=${e}`;
+  }
+  function regenerer() { if (!messageModifie) { $("message").value = composer(); majEnvoi(); } }
+  $("message").addEventListener("input", () => { messageModifie = true; majEnvoi(); });
+  $("prenom-parent").addEventListener("input", regenerer);
+  $("btn-copier").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("message").value); $("btn-copier").textContent = "Message copié ✓"; } catch (e) {}
+  });
+
+  // ---------- Étapes ----------
+  const etapePrete = () => [!!choix("classe"), coches("matiere").length > 0, !!choix("lieu"), true][etape];
+  function afficherEtape() {
+    document.querySelectorAll(".etape").forEach(el => el.hidden = +el.dataset.etape !== etape);
+    $("piste").style.width = ((etape + 1) / NB_ETAPES * 100) + "%";
+    $("etape-txt").textContent = etape < NB_ETAPES - 1 ? `Étape ${etape + 1} sur ${NB_ETAPES}` : "Dernière étape";
+    $("retour").hidden = etape === 0;
+    $("suivant").hidden = etape === NB_ETAPES - 1;
+    $("suivant").disabled = !etapePrete();
+    $("bloc-commune").hidden = choix("lieu") !== "domicile";
+    if (etape === NB_ETAPES - 1) regenerer();
+  }
+  function changerEtape(n) {
+    etape = n; afficherEtape();
+    $("contact").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("contact").addEventListener("change", e => {
+    // une réponse modifiée relance la rédaction du message
+    const et = e.target.closest(".etape");
+    if (et && +et.dataset.etape < NB_ETAPES - 1) messageModifie = false;
+    $("bloc-commune").hidden = choix("lieu") !== "domicile";
+    $("suivant").disabled = !etapePrete();
+  });
+  $("prenom-enfant").addEventListener("input", () => { messageModifie = false; });
+  $("suivant").addEventListener("click", () => { if (etapePrete()) changerEtape(etape + 1); });
+  $("retour").addEventListener("click", () => changerEtape(etape - 1));
+
+  // Barre mobile : visible tant que la carte de contact n'est pas à l'écran
+  // (bouton plutôt que lien #contact, qui effacerait le #k= de l'adresse)
+  $("aller-contact").addEventListener("click", () => $("contact").scrollIntoView({ behavior: "smooth", block: "start" }));
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => $("barre").classList.toggle("visible", !e.isIntersecting)).observe($("contact"));
+  }
+
+  // Partage du lien complet (avec le code) : menu de partage du téléphone, sinon copie
+  $("partager").addEventListener("click", async () => {
+    const lien = location.origin + location.pathname + "#k=" + lire("code_acces");
+    try {
+      if (navigator.share) await navigator.share({ title: "Cours particuliers – Ferdinand", url: lien });
+      else { await navigator.clipboard.writeText(lien); $("partager").textContent = "Lien copié ✓"; }
+    } catch (e) {}
+  });
+
+  // ---------- Ouverture ----------
   function verrouiller(msg) {
-    if (msg) document.getElementById("verrou-msg").textContent = msg;
-    document.getElementById("verrou").hidden = false;
-    document.getElementById("contenu").hidden = true;
+    if (msg) $("verrou-msg").textContent = msg;
+    $("verrou").hidden = false; $("contenu").hidden = true;
     document.body.classList.add("verrouille");
   }
-
   async function ouvrir() {
     // Code venant du QR : mémorisé sur l'appareil et gardé dans l'adresse, pour que le lien reste partageable
     const k = new URLSearchParams(location.hash.slice(1)).get("k");
@@ -266,28 +404,16 @@
     if (!code) return verrouiller();
     try {
       const r = await fetch("config.json?v=" + Date.now(), { cache: "no-store" });
-      const paquet = await r.json();
-      appliquer(await Chiffre.dechiffrer(paquet, code));
+      appliquer(await Chiffre.dechiffrer(await r.json(), code));
     } catch (e) {
       ecrire("code_acces", "");
       return verrouiller("Ce QR code n'est plus valide. Demandez-en un nouveau à Ferdinand.");
     }
-    document.getElementById("verrou").hidden = true;
-    document.getElementById("contenu").hidden = false;
+    $("verrou").hidden = true; $("contenu").hidden = false;
     document.body.classList.remove("verrouille");
   }
 
-  // Partage du lien complet (avec le code) : menu de partage du téléphone, sinon copie
-  document.getElementById("partager").addEventListener("click", async () => {
-    const b = document.getElementById("partager");
-    const lien = location.origin + location.pathname + "#k=" + lire("code_acces");
-    try {
-      if (navigator.share) await navigator.share({ title: "Cours particuliers – Ferdinand", url: lien });
-      else { await navigator.clipboard.writeText(lien); b.textContent = "Lien copié ✓"; }
-    } catch (e) {}
-  });
-
-  document.querySelectorAll("#contact input").forEach(i => i.addEventListener("change", maj));
+  afficherEtape();
   ouvrir();
 </script>
 </body>
