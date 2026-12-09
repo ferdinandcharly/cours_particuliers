@@ -82,13 +82,14 @@
   .btn-copier { grid-column:1 / -1; background:transparent; color:var(--bleu); min-height:44px; font-size:15px; }
 
   /* Créneaux en mini-colonnes */
-  .semaine { list-style:none; margin:0; padding:0; }
-  .semaine li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--trait); }
-  .semaine li:first-child { padding-top:0; }
-  .semaine li:last-child { border-bottom:none; padding-bottom:0; }
-  .semaine b { font-size:16px; }
-  .semaine .moments { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
-  .semaine .moment { background:var(--vert-clair); color:var(--vert); font-weight:600; font-size:14px; padding:5px 12px; border-radius:999px; }
+  table.dispos { width:100%; border-collapse:separate; border-spacing:4px; table-layout:fixed; }
+  .dispos th { font-size:13px; font-weight:600; color:var(--gris); padding:2px 0; }
+  .dispos th[scope=row] { text-align:left; width:86px; }
+  .dispos td { height:34px; border-radius:8px; text-align:center; font-size:13px; font-weight:700; }
+  .dispos td.oui { background:var(--vert-clair); color:var(--vert); }
+  .dispos td.non { background:var(--non); }
+  .legende { display:flex; gap:16px; font-size:13px; color:var(--gris); margin-top:10px; }
+  .legende i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:6px; }
 
   .gros { font-size:24px; font-weight:800; display:block; }
   .petit { font-size:14px; color:var(--gris); }
@@ -179,7 +180,8 @@
 
     <section class="carte">
       <h2>Mes créneaux</h2>
-      <ul class="semaine" id="semaine"></ul>
+      <table class="dispos" id="semaine" aria-label="Disponibilités de la semaine"></table>
+      <div class="legende"><span><i style="background:var(--vert-clair);border:1px solid var(--vert)"></i>Disponible</span><span><i style="background:var(--non)"></i>Pas disponible</span></div>
     </section>
 
     <div class="duo">
@@ -336,12 +338,13 @@
     return l;
   }
   function afficherSemaine() {
-    // Une ligne par jour disponible : « Mercredi    après-midi  soir »
-    const lignes = JOURS_LONGS.map((j, i) => {
-      const m = Object.entries(CONFIG.dispos).filter(([, jours]) => jours[i]).map(([nom]) => nom.toLowerCase());
-      return m.length ? `<li><b>${j}</b><span class="moments">${m.map(x => `<span class="moment">${x}</span>`).join("")}</span></li>` : "";
-    }).join("");
-    $("semaine").innerHTML = lignes || `<li><span class="petit">Aucun créneau libre pour le moment.</span></li>`;
+    // Tableau : une ligne par moment, une colonne par jour
+    let h = "<thead><tr><td></td>" + JOURS.map((j, i) => `<th scope="col" title="${JOURS_LONGS[i]}">${j}</th>`).join("") + "</tr></thead><tbody>";
+    for (const [moment, jours] of Object.entries(CONFIG.dispos)) {
+      h += `<tr><th scope="row">${moment}</th>` + jours.map((v, i) =>
+        `<td class="${v ? "oui" : "non"}" aria-label="${JOURS_LONGS[i]} ${moment} : ${v ? "disponible" : "pas disponible"}">${v ? "✓" : ""}</td>`).join("") + "</tr>";
+    }
+    $("semaine").innerHTML = h + "</tbody>";
     const l = creneauxDispo();
     $("creneaux").innerHTML = l.length
       ? l.map(c => `<label><input type="checkbox" name="creneau" value="${echapper(c)}"><span>${echapper(c)}</span></label>`).join("")
