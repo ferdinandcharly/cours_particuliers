@@ -296,7 +296,8 @@
 
   // ---------- Réglages ----------
   function dessinerGrille() {
-    $("grille").innerHTML = JOURS_LONGS.map((j, i) => `<div class="jour"><span>${j}</span>` +
+    // Lundi → samedi : le dimanche n'est pas proposé
+    $("grille").innerHTML = JOURS_LONGS.slice(0, 6).map((j, i) => `<div class="jour"><span>${j}</span>` +
       MOMENTS.map(([cle, court]) => `<button type="button" data-m="${cle}" data-j="${i}" aria-pressed="${!!config.dispos[cle][i]}" aria-label="${j} ${cle.toLowerCase()}">${court}</button>`).join("") +
       `</div>`).join("");
   }
