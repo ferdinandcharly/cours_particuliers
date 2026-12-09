@@ -99,15 +99,19 @@
   <!-- Verrou : rien n'est visible sans un jeton GitHub du compte propriétaire -->
   <section class="bloc" id="verrou">
     <h2>Accès réservé</h2>
-    <!-- Champs nommés comme un formulaire de connexion classique : Bitwarden les reconnaît (identifiant + mot de passe) -->
-    <input type="text" name="username" autocomplete="username" value="ferdinandcharly" readonly hidden>
+    <!-- Vrai formulaire de connexion (identifiant visible + mot de passe + envoi) : Bitwarden le remplit et propose de mettre à jour l'entrée -->
+    <form id="form-connexion" method="post" action="#">
+    <label class="ligne" for="identifiant">Compte GitHub</label>
+    <input type="text" id="identifiant" name="username" autocomplete="username" value="ferdinandcharly" readonly style="color:var(--gris)">
+    <div class="espace"></div>
     <label class="ligne" for="jeton">Jeton GitHub</label>
     <input type="password" id="jeton" name="password" autocomplete="current-password" placeholder="github_pat_…">
     <div class="espace"></div>
     <label class="ligne" for="code">Code d'accès du QR <span style="font-weight:400;color:var(--gris)">(seulement sur un nouvel appareil)</span></label>
     <input type="text" id="code" name="code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="10 caractères">
     <label style="display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;cursor:pointer"><input type="checkbox" id="memoriser" checked style="width:20px;height:20px;accent-color:var(--bleu-btn)"> Rester connecté sur cet appareil</label>
-    <div style="margin-top:14px"><button class="btn" id="deverrouiller" type="button">Déverrouiller</button></div>
+    <div style="margin-top:14px"><button class="btn" id="deverrouiller" type="submit">Déverrouiller</button></div>
+    </form>
     <div class="statut" id="statut-verrou" role="status" hidden></div>
     <details style="margin-top:14px">
       <summary>Créer un jeton</summary>
@@ -472,6 +476,7 @@
       jeton = ""; code = "";
       // On n'oublie le jeton mémorisé que s'il est vraiment refusé (pas pour une coupure réseau)
       if (/Jeton refusé|propriétaire/.test(e.message)) ecrire("gh_jeton", "");
+      if (e instanceof TypeError) e.message = "GitHub ne répond pas (pas de connexion ?). Réessayez dans un instant : votre jeton est gardé.";
       statut(e.message, "err", "statut-verrou");
       return;
     }
@@ -494,8 +499,8 @@
     base = config; // pas d'alerte « changements non enregistrés »
     location.reload();
   });
-  $("deverrouiller").addEventListener("click", () => deverrouiller(false));
-  $("jeton").addEventListener("keydown", e => { if (e.key === "Enter") deverrouiller(false); });
+  // Envoi du formulaire (bouton ou Entrée) : pas de rechargement, la vérification se fait en JS
+  $("form-connexion").addEventListener("submit", e => { e.preventDefault(); deverrouiller(false); });
 
   afficherOnglet();
   if (lire("gh_jeton")) deverrouiller(true);
