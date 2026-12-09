@@ -95,6 +95,14 @@
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
   .chip { background:var(--bleu-clair); color:var(--bleu); font-weight:600; padding:7px 12px; border-radius:999px; font-size:14px; }
 
+  /* Profil */
+  .avatar img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
+  .moi { display:flex; gap:14px; align-items:flex-start; }
+  .moi .avatar { width:64px; height:64px; font-size:26px; }
+  .moi p { margin:0; font-size:15px; line-height:1.55; }
+  .moi-atouts { margin-top:12px; }
+  .tarif-ligne + .tarif-ligne { margin-top:8px; padding-top:8px; border-top:1px solid var(--trait); }
+
   .partager { width:100%; margin-top:4px; }
   footer { text-align:center; color:var(--gris); font-size:14px; margin-top:16px; }
 
@@ -114,7 +122,7 @@
   <div id="contenu" hidden>
     <header>
       <div class="profil">
-        <div><div class="avatar" aria-hidden="true">F</div><div><b>Ferdinand</b><span>Cours particuliers · collège</span></div></div>
+        <div><div class="avatar avatar-photo" aria-hidden="true">F</div><div><b>Ferdinand</b><span>Cours particuliers · collège</span></div></div>
         <button class="theme" id="theme" type="button" aria-label="Changer de thème (clair ou sombre)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
       <h1>Maths, physique-chimie et anglais, de la 6e à la 3e.</h1>
@@ -122,6 +130,15 @@
     </header>
 
     <div class="annonce" id="annonce" hidden></div>
+
+    <section class="carte" id="profil">
+      <h2>Qui suis-je ?</h2>
+      <div class="moi">
+        <div class="avatar avatar-photo" aria-hidden="true">F</div>
+        <p id="presentation"></p>
+      </div>
+      <div class="chips moi-atouts" id="atouts"></div>
+    </section>
 
     <!-- Contact en 4 étapes : les réponses construisent un message personnalisé -->
     <section class="carte contact" id="contact">
@@ -219,8 +236,14 @@
     <div class="duo">
       <section class="carte">
         <h2>Tarif</h2>
-        <span class="gros"><span id="tarif">–</span> €</span>
-        <span class="petit">par heure</span>
+        <div class="tarif-ligne">
+          <span class="gros"><span id="tarif">–</span> €</span>
+          <span class="petit" id="tarif-lieu">par heure</span>
+        </div>
+        <div class="tarif-ligne" id="bloc-visio" hidden>
+          <span class="gros"><span id="tarif-visio"></span> €</span>
+          <span class="petit">de l'heure en visio</span>
+        </div>
       </section>
       <section class="carte">
         <h2>Lieu</h2>
@@ -256,9 +279,14 @@
   const DEFAUT = {
     numero: "",
     tarif: "",
+    tarifVisio: "",
     nouveauxEleves: true,
     annonce: "",
-    dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] }
+    dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] },
+    // Profil : texte par défaut tant qu'il n'a pas été modifié dans l'admin
+    presentation: "J'ai 18 ans, un bac STI2D mention très bien et une passion pour l'informatique. Ce que j'aime par-dessus tout, c'est aider et partager ce que je sais. Le collège, je l'ai quitté il n'y a pas si longtemps : je me souviens de ce qui bloque, et j'explique avec des mots simples, au rythme de votre enfant.",
+    atouts: ["Bac STI2D · mention très bien", "Passionné d'informatique", "18 ans"],
+    photo: ""
   };
   const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
   const JOURS_LONGS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
@@ -298,6 +326,19 @@
   function appliquer(c) {
     CONFIG = Object.assign({}, DEFAUT, c);
     $("tarif").textContent = CONFIG.tarif || "–";
+    $("tarif-visio").textContent = CONFIG.tarifVisio;
+    $("bloc-visio").hidden = !CONFIG.tarifVisio;
+    $("tarif-lieu").textContent = CONFIG.tarifVisio ? "de l'heure à domicile" : "par heure";
+
+    // Profil (la photo est stockée chiffrée dans config.json, en image JPEG encodée)
+    $("presentation").textContent = CONFIG.presentation;
+    $("atouts").innerHTML = (CONFIG.atouts || []).map(a => `<span class="chip">${echapper(a)}</span>`).join("");
+    $("profil").hidden = !CONFIG.presentation && !(CONFIG.atouts || []).length;
+    const photoOk = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(CONFIG.photo || "");
+    document.querySelectorAll(".avatar-photo").forEach(a => {
+      a.textContent = "F";
+      if (photoOk) { const img = new Image(); img.src = CONFIG.photo; img.alt = ""; a.textContent = ""; a.append(img); }
+    });
     const texte = CONFIG.nouveauxEleves ? CONFIG.annonce
       : "Complet pour le moment. Vous pouvez quand même m'écrire pour être prévenu dès qu'une place se libère." + (CONFIG.annonce ? " " + CONFIG.annonce : "");
     $("annonce").textContent = texte; $("annonce").hidden = !texte;

@@ -51,6 +51,10 @@
   .tarif input { width:110px; font-size:18px; font-weight:700; }
   .tarif span { color:var(--gris); }
 
+  .profil-photo { display:flex; align-items:center; gap:14px; }
+  .apercu-photo { flex:none; width:88px; height:88px; border-radius:50%; background:var(--bleu-btn); color:#fff; display:grid; place-items:center; font-size:34px; font-weight:800; overflow:hidden; }
+  .apercu-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+
   .btn { font:inherit; font-weight:700; font-size:16px; min-height:52px; padding:0 18px; border-radius:14px; border:1.5px solid var(--bleu-btn); background:var(--bleu-btn); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; }
   .btn.sec { background:transparent; color:var(--bleu); border-color:var(--bleu); }
   .btn.danger { background:transparent; color:var(--rouge); border-color:var(--rouge); min-height:48px; font-size:15px; }
@@ -125,8 +129,11 @@
 
     <section class="bloc">
       <h2>Infos</h2>
-      <label class="ligne" for="tarif">Tarif</label>
-      <div class="tarif"><input type="text" id="tarif" inputmode="decimal" placeholder="25"><span>€ / heure</span></div>
+      <label class="ligne" for="tarif">Tarif à domicile</label>
+      <div class="tarif"><input type="text" id="tarif" inputmode="decimal" placeholder="20"><span>€ / heure</span></div>
+      <div class="espace"></div>
+      <label class="ligne" for="tarif-visio">Tarif en visio <span style="font-weight:400;color:var(--gris)">(vide = un seul prix affiché)</span></label>
+      <div class="tarif"><input type="text" id="tarif-visio" inputmode="decimal" placeholder="18"><span>€ / heure</span></div>
       <div class="espace"></div>
       <label class="ligne" for="annonce">Annonce en haut de la page <span style="font-weight:400;color:var(--gris)">(vide = rien)</span></label>
       <textarea id="annonce" placeholder="Ex. : Pas de cours pendant les vacances de Noël."></textarea>
@@ -135,6 +142,25 @@
       <input type="text" id="numero" inputmode="numeric">
       <p class="aide">06 12 34 56 78 s'écrit 33612345678.</p>
     </section>
+    <section class="bloc">
+      <h2>Profil</h2>
+      <div class="profil-photo">
+        <div class="apercu-photo" id="apercu-photo">F</div>
+        <div class="pile" style="flex:1">
+          <label class="btn sec" for="photo-fichier" style="min-height:44px;font-size:15px">Choisir une photo</label>
+          <input type="file" id="photo-fichier" accept="image/*" hidden>
+          <button class="btn sec" id="photo-retirer" type="button" style="min-height:44px;font-size:15px;border-color:var(--trait)">Retirer</button>
+        </div>
+      </div>
+      <p class="aide">Recadrée en carré et allégée automatiquement. Stockée chiffrée, comme le reste.</p>
+      <div class="espace"></div>
+      <label class="ligne" for="presentation">Présentation</label>
+      <textarea id="presentation" style="min-height:150px"></textarea>
+      <div class="espace"></div>
+      <label class="ligne" for="atouts">Points forts <span style="font-weight:400;color:var(--gris)">(séparés par des virgules)</span></label>
+      <input type="text" id="atouts">
+    </section>
+
     <p class="aide" style="text-align:center">Les changements apparaissent sur <a href="./">la page</a> environ 1 minute après l'enregistrement.</p>
   </div>
 
@@ -228,7 +254,14 @@
   const JOURS_LONGS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
   const MOMENTS = [["Matin", "Matin"], ["Après-midi", "Aprèm"], ["Soir", "Soir"]]; // [clé dans config, libellé court]
   const TITRES = { reglages: "Réglages", qr: "QR code", aide: "Aide" };
-  const VIDE = { numero: "", tarif: "", nouveauxEleves: true, annonce: "", dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] } };
+  // Même profil par défaut que index.html, tant qu'il n'a pas été modifié ici
+  const PROFIL_DEFAUT = {
+    presentation: "J'ai 18 ans, un bac STI2D mention très bien et une passion pour l'informatique. Ce que j'aime par-dessus tout, c'est aider et partager ce que je sais. Le collège, je l'ai quitté il n'y a pas si longtemps : je me souviens de ce qui bloque, et j'explique avec des mots simples, au rythme de votre enfant.",
+    atouts: ["Bac STI2D · mention très bien", "Passionné d'informatique", "18 ans"],
+    photo: ""
+  };
+  const VIDE = { numero: "", tarif: "", tarifVisio: "", nouveauxEleves: true, annonce: "", dispos: { "Matin": [0,0,0,0,0,0,0], "Après-midi": [0,0,0,0,0,0,0], "Soir": [0,0,0,0,0,0,0] }, ...PROFIL_DEFAUT };
+  const CHAMPS = ["nouveauxEleves", "tarif", "tarifVisio", "annonce", "numero", "presentation", "photo"];
   const $ = id => document.getElementById(id);
   const copie = o => JSON.parse(JSON.stringify(o));
   let config = null, base = null, sha = null, jeton = "", code = "", ouvert = false, onglet = "reglages", reinit = false;
@@ -270,9 +303,36 @@
   $("tarif").addEventListener("input", () => { config.tarif = $("tarif").value.trim(); majEnregistrer(); });
   $("annonce").addEventListener("input", () => { config.annonce = $("annonce").value.trim(); majEnregistrer(); });
   $("numero").addEventListener("input", () => { config.numero = $("numero").value.replace(/\D/g, ""); majEnregistrer(); });
+  $("tarif-visio").addEventListener("input", () => { config.tarifVisio = $("tarif-visio").value.trim(); majEnregistrer(); });
+  $("presentation").addEventListener("input", () => { config.presentation = $("presentation").value.trim(); majEnregistrer(); });
+  $("atouts").addEventListener("input", () => { config.atouts = $("atouts").value.split(",").map(a => a.trim()).filter(Boolean); majEnregistrer(); });
+
+  // Photo : recadrage carré (un peu vers le haut, où est le visage), 320 px, JPEG léger
+  function afficherPhoto() {
+    const a = $("apercu-photo");
+    a.textContent = "F";
+    if (config.photo) { const img = new Image(); img.src = config.photo; img.alt = "Votre photo"; a.textContent = ""; a.append(img); }
+  }
+  $("photo-fichier").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const img = await createImageBitmap(f);
+      const s = Math.min(img.width, img.height), t = 320, c = document.createElement("canvas");
+      c.width = c.height = t;
+      c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) * 0.3, s, s, 0, 0, t, t);
+      config.photo = c.toDataURL("image/jpeg", 0.82);
+      afficherPhoto(); majEnregistrer();
+    } catch (err) { toast("Image illisible : essayez une photo JPEG ou PNG.", "err"); }
+    e.target.value = "";
+  });
+  $("photo-retirer").addEventListener("click", () => { config.photo = ""; afficherPhoto(); majEnregistrer(); });
 
   function remplir() {
     for (const [cle] of MOMENTS) config.dispos[cle] = config.dispos[cle] || [0,0,0,0,0,0,0];
+    $("tarif-visio").value = config.tarifVisio ?? "";
+    $("presentation").value = config.presentation ?? "";
+    $("atouts").value = (config.atouts || []).join(", ");
+    afficherPhoto();
     $("tarif").value = config.tarif ?? "";
     $("annonce").value = config.annonce ?? "";
     $("numero").value = config.numero ?? "";
@@ -285,7 +345,8 @@
   // Nombre de changements par rapport à la dernière version enregistrée
   function compterChangements() {
     if (!config || !base) return 0;
-    let n = ["nouveauxEleves", "tarif", "annonce", "numero"].filter(k => (config[k] ?? "") !== (base[k] ?? "")).length;
+    let n = CHAMPS.filter(k => (config[k] ?? "") !== (base[k] ?? "")).length;
+    if ((config.atouts || []).join("|") !== (base.atouts || []).join("|")) n++;
     for (const [cle] of MOMENTS) config.dispos[cle].forEach((v, i) => { if (!!v !== !!(base.dispos[cle] || [])[i]) n++; });
     return n;
   }
@@ -384,7 +445,7 @@
         toast("Nouveau départ : nouveau code créé, réglages vides. Remplissez-les puis enregistrez.", "ok");
       } else if (Chiffre.estChiffre(brut)) {
         if (!code) throw new Error("Entrez le code d'accès du QR (visible dans l'onglet QR code d'un appareil déjà connecté).");
-        try { config = await Chiffre.dechiffrer(brut, code); codeVerifie = true; }
+        try { config = Object.assign(copie(VIDE), await Chiffre.dechiffrer(brut, code)); codeVerifie = true; }
         catch (e) { throw new Error("Code d'accès incorrect."); }
         base = copie(config);
       } else {
